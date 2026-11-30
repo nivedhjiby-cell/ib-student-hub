@@ -13,7 +13,7 @@ officialLinks:
 order: 3
 ---
 
-## What the IA actually is
+## What the IA is
 
 The internal assessment (IA) is a scientific investigation you plan and carry out yourself, worth 20% of your final Physics grade. Instead of following a printed practical sheet, you formulate the research question, decide what to vary and measure, collect the data, and write a report.
 
@@ -29,15 +29,15 @@ The research question must be yours. That is about ownership of the decision-mak
 
 Include your method, data, processing, conclusion and evaluation. Tables, graphs and uncertainty calculations are part of the argument, not decoration.
 
-## Assessment criteria in plain English
+## Assessment criteria in plain language
 
 The IA is marked on inquiry skills in three broad groups. This is a paraphrase; use the current subject guide for exact wording.
 
 - **Exploring and designing.** Is the question focused and answerable? Have you explained why it is worth asking, identified the variables and planned a method that could work? Safety and limits of the equipment belong here.
-- **Collecting and processing data.** Did you collect enough suitable data and record it honestly? Repeats, uncertainties, units, tables and graphs all count.
+- **Collecting and processing data.** Did you collect enough suitable data and record it? Repeats, uncertainties, units, tables and graphs all count.
 - **Concluding and evaluating.** Do your conclusions follow from the data? Do you understand random error (scatter that repeats can reduce) and systematic error (a bias that pushes results one way)? Can you comment on reliability and validity and suggest realistic improvements?
 
-Nobody expects a perfect setup. They expect you to understand the limits of the setup you actually used.
+Nobody expects a perfect setup. They expect you to understand the limits of the setup you used.
 
 ## How marks are lost
 
@@ -58,7 +58,7 @@ Nobody expects a perfect setup. They expect you to understand the limits of the 
 5. **Pilot it.** A short trial often reveals timing or measurement problems.
 6. **Collect raw data carefully.** Write it down at the time and note anything unusual.
 7. **Process it.** Calculate, graph and add uncertainties while keeping the raw values.
-8. **Evaluate honestly.** Decide what the data supports and which errors mattered most.
+8. **Evaluate.** Decide what the data supports and which errors mattered most.
 9. **Draft and revise.** What feedback is allowed is school-dependent, so ask your teacher.
 
 ## Realistic timeline

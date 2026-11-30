@@ -13,23 +13,23 @@ officialLinks:
 order: 1
 ---
 
-## What the IA actually is
+## What the IA is
 
-The psychology IA is a research proposal, not a finished experiment. You choose a population of interest and design a study using one of the four research methods you meet in the class practicals. The proposal is judged on how well you plan and justify the study — including how you would measure the behaviour and what you would do to keep it fair and safe.
+The psychology IA is a research proposal, not a finished experiment. You choose a population of interest and design a study using one of the four research methods you meet in the class practicals. The proposal is judged on how well you plan and justify the study, including how you would measure the behaviour and what you would do to keep it fair and safe.
 
-The work is internally assessed by your teacher and externally moderated by the IB, so your school marks it and the IB checks consistency. You do at least four class practicals, and the IA draws on them — it is not a separate project dropped on you in Grade 12.
+The work is internally assessed by your teacher and externally moderated by the IB, so your school marks it and the IB checks consistency. You do at least four class practicals, and the IA draws on them, it is not a separate project dropped on you in Grade 12.
 
-This is not about getting a "result". You are assessed on the quality of your plan and reasoning, not on proving something exciting. Topics do not need to be original research — they need to be well thought through.
+This is not about getting a "result". You are assessed on the quality of your plan and reasoning, not on proving something exciting. Topics do not need to be original research, they need to be well thought through.
 
 ## Format and limits
 
 Check your current IB subject guide for the exact required format, word or page limit, and structure. The guide is the only reliable source for this, and it can differ between cohorts. I am not going to guess a number here.
 
-In general terms, a proposal sets out what you want to find out, why, who your participants would be, which research method you would use, how you would measure the behaviour, and what you would do about ethics. Your school may also have its own template or deadlines, so ask early. Follow any school template exactly — a clear structure makes your reasoning easy to find.
+In general terms, a proposal sets out what you want to find out, why, who your participants would be, which research method you would use, how you would measure the behaviour, and what you would do about ethics. Your school may also have its own template or deadlines, so ask early. Follow any school template exactly, a clear structure makes your reasoning easy to find.
 
-## Assessment criteria in plain English
+## Assessment criteria in plain language
 
-Do not rely on memory alone for the exact criterion wording — check your current IB subject guide. Broadly, a proposal is judged on things like:
+Do not rely on memory alone for the exact criterion wording, check your current IB subject guide. Broadly, a proposal is judged on things like:
 
 - **Focus and justification.** Is the question clear and narrow? Why is it worth investigating, and how does it link to psychology?
 - **Method and design.** Is the method appropriate for the question, and is the design workable?
@@ -96,12 +96,12 @@ These are invented examples, not topics from IB materials. Ask your teacher whet
 - [ ] Limitations are acknowledged rather than hidden.
 - [ ] Every major claim is linked to psychology and credited.
 - [ ] Format, word/page limit and referencing match your current IB subject guide.
-- [ ] You have had feedback and actually changed the draft.
+- [ ] You have had feedback and changed the draft.
 - [ ] Your name and school details follow your school's rules (ask your teacher).
 
 ## Academic honesty and referencing
 
-This section is student advice, not official IB rules — for the real rules, read your current IB subject guide and your school's policy.
+This section is student advice, not official IB rules, for the real rules, read your current IB subject guide and your school's policy.
 
 - Credit every idea, statistic or phrase that is not your own.
 - Keep a simple record as you read: author, title, year, page or link.

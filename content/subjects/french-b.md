@@ -20,7 +20,7 @@ order: 2
 
 ## What the course covers
 
-French B is a **language acquisition** course. That means it is for students who already have some experience of French — for example, a few years at school — and want to develop it further. It is not a course for complete beginners, and it is not the same as a literature course taught in French.
+French B is a **language acquisition** course. That means it is for students who already have some experience of French, for example, a few years at school, and want to develop it further. It is not a course for complete beginners, and it is not the same as a literature course taught in French.
 
 The course is built around themes and around communication. You learn to describe your surroundings, talk about your experiences, explain opinions and understand spoken and written French in everyday and more formal situations. Grammar is taught as a tool for saying things, not as a list to memorise in isolation.
 
@@ -28,15 +28,15 @@ A simple original example: a unit might ask you to talk about a school exchange.
 
 The current Language B guide has first assessment 2020. An updated course has first teaching in August 2027 and first assessment in 2029. If you are starting the course in that changeover period, ask your teacher / check your current IB subject guide which version your year follows.
 
-## HL vs SL: what actually differs
+## HL vs SL: what differs
 
-Both levels exist. The main structural difference is that **HL students study two literary works originally written in the target language** — in this case, French. SL students do not have that literature component. HL also involves more language and more demanding texts, so it takes more time each week.
+Both levels exist. The main structural difference is that **HL students study two literary works originally written in the target language**, in this case, French. SL students do not have that literature component. HL also involves more language and more demanding texts, so it takes more time each week.
 
 That literary requirement is the thing people underestimate. At HL you are not just learning French; you are learning to discuss a French book or play in French. Choose HL only if you are willing to read in French regularly, not just if you got a good grade in an earlier French class.
 
-Both levels are marked 1–7 and contribute the same points to the diploma. HL is not worth extra points — it is simply a longer, deeper course.
+Both levels are marked 1–7 and contribute the same points to the diploma. HL is not worth extra points, it is simply a longer, deeper course.
 
-A note on beginners: **French ab initio** is a separate SL-only course for students with little or no previous French. It is not French B. Whether your school offers ab initio at all is school-dependent — ask your coordinator.
+A note on beginners: **French ab initio** is a separate SL-only course for students with little or no previous French. It is not French B. Whether your school offers ab initio at all is school-dependent, ask your coordinator.
 
 ## How it is assessed
 
@@ -50,7 +50,7 @@ The exact weighting of each component is set out in your guide. The older guide 
 
 ## Who it suits / who should think twice
 
-It suits students who have a base in French and genuinely want to get better at using it — not just survive the exams. You need to be comfortable making mistakes in front of other people, because speaking is a big part of the course.
+It suits students who have a base in French and genuinely want to get better at using it, not just survive the exams. You need to be comfortable making mistakes in front of other people, because speaking is a big part of the course.
 
 Think twice if you dislike speaking aloud, if you only want an easy points subject, or if you have had almost no French before. In that last case, ab initio may be the more honest fit, if your school runs it. Ask your coordinator rather than assuming.
 
@@ -74,7 +74,7 @@ Use the four skills as your checklist: reading, listening, writing and speaking.
 
 For vocabulary, keep a small notebook or a simple digital list organised by theme, and write a full sentence for each new expression rather than a single translated word. For speaking, record yourself for one minute on a familiar topic and listen back. It feels awkward, but it is the quickest way to hear your own hesitation.
 
-For listening, use short audio clips at a level you can mostly follow, and replay them rather than jumping to a transcript. For writing, get into the habit of re-reading your own work and checking the small things — agreements, verb endings, spelling.
+For listening, use short audio clips at a level you can mostly follow, and replay them rather than jumping to a transcript. For writing, get into the habit of re-reading your own work and checking the small things, agreements, verb endings, spelling.
 
 ## Combining it with other subjects
 
@@ -84,7 +84,7 @@ Be careful if you take several HL subjects that all involve heavy reading or reg
 
 ## University notes
 
-A strong language grade is useful for degrees in languages, international relations, translation, tourism and many humanities courses. Some universities ask for a certain grade in a Group 2 language; a few ask for HL. Requirements vary a lot between countries and institutions, so check the course page you are actually applying to. If the wording is unclear, email admissions.
+A strong language grade is useful for degrees in languages, international relations, translation, tourism and many humanities courses. Some universities ask for a certain grade in a Group 2 language; a few ask for HL. Requirements vary a lot between countries and institutions, so check the course page you are applying to. If the wording is unclear, email admissions.
 
 ## Internal assessment
 

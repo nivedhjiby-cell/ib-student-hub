@@ -20,21 +20,21 @@ order: 1
 
 IB Psychology is the study of how and why people think, feel and behave. The current course was published in February 2025 and is first assessed in 2027. It is built from three layers: concepts, content and contexts.
 
-The concepts are the big ideas you keep coming back to: bias, causality, change, measurement, perspective and responsibility. You use them to question every study you meet — for example, asking whether a result shows cause and effect, or how a behaviour was measured.
+The concepts are the big ideas you keep coming back to: bias, causality, change, measurement, perspective and responsibility. You use them to question every study you meet, for example, asking whether a result shows cause and effect, or how a behaviour was measured.
 
-The content is organised around three approaches and research methodology. The biological approach looks at the body and brain: neurons, hormones and genetics. The cognitive approach looks at how we process information — attention, memory, and how we make sense of what we see. The sociocultural approach looks at the influence of other people and culture on behaviour. Research methodology is the toolkit: how studies are designed, what makes them trustworthy, and how data is interpreted.
+The content is organised around three approaches and research methodology. The biological approach looks at the body and brain: neurons, hormones and genetics. The cognitive approach looks at how we process information, attention, memory, and how we make sense of what we see. The sociocultural approach looks at the influence of other people and culture on behaviour. Research methodology is the toolkit: how studies are designed, what makes them trustworthy, and how data is interpreted.
 
 The contexts are where the content gets applied: health and well-being, human development, human relationships, and learning and cognition.
 
-One practical detail that matters: you will do at least four class practicals. These are hands-on activities where you collect or work with data yourself. They are not a warm-up — the IA draws directly from them, so treat them as part of the course rather than an extra.
+One practical detail that matters: you will do at least four class practicals. These are hands-on activities where you collect or work with data yourself. They are not a warm-up, the IA draws directly from them, so treat them as part of the course rather than an extra.
 
-## HL vs SL: what actually differs
+## HL vs SL: what differs
 
 Both levels study the same concepts, content and contexts. The difference is depth, plus one extra area.
 
 HL teaching is 240 hours; SL is 150. That extra time goes into more detail and, most clearly, into a topic that HL students study but SL students do not: the role of culture, motivation and technology in shaping behaviour. If you are choosing levels, that extension is the concrete difference to weigh up.
 
-There is also a subtlety about data analysis and interpretation. It is studied at both levels, but it is not assessed at SL. An SL student still learns the skill, but it will not count in the same way in your SL assessment. This is exactly the kind of detail that is easy to miss — check your current IB subject guide and ask your teacher how your school handles it.
+There is also a subtlety about data analysis and interpretation. It is studied at both levels, but it is not assessed at SL. An SL student still learns the skill, but it will not count in the same way in your SL assessment. This is exactly the kind of detail that is easy to miss, check your current IB subject guide and ask your teacher how your school handles it.
 
 What does not change is the grading scale. Both levels are marked 1–7 and both contribute to your diploma. HL is not "worth more" per grade.
 
@@ -44,7 +44,7 @@ Assessment is made up of written papers plus an internally assessed research pro
 
 The IA is a research proposal. You choose a population of interest and design a study using one of the four research methods you meet in the class practicals. It is internally assessed by your teacher and externally moderated by the IB. In plain terms: your school marks it, and the IB checks that the marking was consistent.
 
-A common misunderstanding is that the IA is a full research project. It is a proposal — a plan judged on how well you justify the design. There is a longer guide linked below.
+A common misunderstanding is that the IA is a full research project. It is a proposal, a plan judged on how well you justify the design. There is a longer guide linked below.
 
 ## Who it suits / who should think twice
 
@@ -56,15 +56,15 @@ Think twice if you want a subject made mostly of clear right answers. Psychology
 
 ## Workload reality check and common mistakes
 
-The reading is steady rather than huge, but it is constant — usually studies to evaluate, not chapters to highlight.
+The reading is steady rather than huge, but it is constant, usually studies to evaluate, not chapters to highlight.
 
 Common mistakes:
 
 - Treating a study as a fact to memorise rather than an argument to evaluate. The evaluation is the point.
-- Mixing up the three approaches. When a question asks for one approach, answer with that one — do not write a little of everything.
+- Mixing up the three approaches. When a question asks for one approach, answer with that one, do not write a little of everything.
 - Forgetting the concepts. Words like bias, causality and measurement are not decoration; using them precisely is a large part of doing well.
 - Leaving the IA until it is too late. A proposal needs time to be thought through, not just written quickly.
-- Assuming HL and SL data analysis are assessed the same way. They are not — see above, and check your guide.
+- Assuming HL and SL data analysis are assessed the same way. They are not, see above, and check your guide.
 
 Ask your teacher how your school splits the reading across the two years; that is a school decision rather than an IB rule.
 
@@ -73,9 +73,9 @@ Ask your teacher how your school splits the reading across the two years; that i
 Revise by approach and by concept, not by trying to remember pages. A method that works well:
 
 1. For each study you meet, write down what it claimed, how it measured the behaviour, and one limitation.
-2. Keep a short list of the six concepts with a one-line meaning and one example each. Your example can be a made-up scenario — it does not have to come from a published study.
+2. Keep a short list of the six concepts with a one-line meaning and one example each. Your example can be a made-up scenario, it does not have to come from a published study.
 3. Practise the wording of evaluation. Being able to say "this shows an association, not necessarily a cause" clearly is worth more than knowing ten study names.
-4. Use your class practicals as revision material — they are the bridge to the IA.
+4. Use your class practicals as revision material, they are the bridge to the IA.
 
 For exam practice, use official past papers from the IB, but check with your teacher which papers match your cohort's syllabus version. Older papers can still be useful for practising skills, but they may not reflect the current course.
 
@@ -89,7 +89,7 @@ It also works well with Theory of Knowledge, where measurement, bias and perspec
 
 Psychology is a common route into psychology degrees, but it also supports courses in education, sociology, medicine, business and law.
 
-University requirements vary a lot by country and institution. Some psychology courses ask for HL Psychology, some ask for a science, and some have no specific subject requirement at all. Check the course page for each university you are interested in, and email admissions if the wording is vague. Do not assume you need HL Psychology just because the subject sounds related — ask, and check your current IB subject guide for what your own course covers.
+University requirements vary a lot by country and institution. Some psychology courses ask for HL Psychology, some ask for a science, and some have no specific subject requirement at all. Check the course page for each university you are interested in, and email admissions if the wording is vague. Do not assume you need HL Psychology just because the subject sounds related, ask, and check your current IB subject guide for what your own course covers.
 
 ## Internal assessment
 
@@ -99,4 +99,4 @@ Read [the psychology IA guide](/ib-student-hub/subjects/psychology/ia) for a ste
 
 ## Official resources
 
-The official IB links for this course are listed in the sidebar. Use them to confirm anything that matters for your own cohort — the subject brief is the most useful single document.
+The official IB links for this course are listed in the sidebar. Use them to confirm anything that matters for your own cohort, the subject brief is the most useful single document.

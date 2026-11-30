@@ -1,4 +1,6 @@
 export const SITE_TITLE = 'IB Blueprint';
+/** Number of people credited as builders. One source of truth so pages can't contradict each other. */
+export const CREATOR_COUNT = 5;
 export const SITE_DESCRIPTION =
   'Honest guides, free tools, and a points calculator for incoming and current IB Diploma students.';
 

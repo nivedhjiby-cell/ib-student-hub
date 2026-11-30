@@ -1,6 +1,6 @@
 ---
-title: "Surviving IB Biology & Chemistry HL: Lab Reports, Data Booklets, and Revision Systems"
-description: "How to handle two HL sciences without drowning — what the IA really wants, how to use the data booklet under exam conditions, and a revision loop that holds."
+title: "How to survive Biology and Chemistry HL"
+description: "How to handle two HL sciences without drowning, what the IA really wants, how to use the data booklet under exam conditions, and a revision loop that holds."
 pubDate: 2026-11-18
 updatedDate: 2026-11-30
 lastChecked: 2026-11-30
@@ -21,9 +21,9 @@ The internal assessment is worth a significant slice of your final grade in both
 
 What that means in practice:
 
-**Start with a question you can actually test with the equipment your school has.** "What is the effect of temperature on enzyme activity?" is too broad. "How does incubation temperature between 20 °C and 60 °C affect the rate of catalase reaction measured as foam height over 60 seconds?" is something you can run, repeat, and analyse.
+**Start with a question you can test with the equipment your school has.** "What is the effect of temperature on enzyme activity?" is too broad. "How does incubation temperature between 20 °C and 60 °C affect the rate of catalase reaction measured as foam height over 60 seconds?" is something you can run, repeat, and analyse.
 
-**Keep a proper notebook from day one.** Raw readings, repeats, things that went wrong, decisions you made mid-experiment. You will need this later, and you will not remember it in six weeks. Write down the awkward details too — the thermometer that read 2 °C higher, the sample that sat out longer than planned.
+**Keep a proper notebook from day one.** Raw readings, repeats, things that went wrong, decisions you made mid-experiment. You will need this later, and you will not remember it in six weeks. Write down the awkward details too, the thermometer that read 2 °C higher, the sample that sat out longer than planned.
 
 **A result that "does not work" is not a disaster.** Examiners would rather see honest data with a thoughtful evaluation than a suspiciously perfect trend line. If your hypothesis was wrong, say so, explain what the data suggests instead, and discuss what you would change.
 
@@ -33,7 +33,7 @@ Practical tip: write the evaluation while the experiment is still fresh. Trying 
 
 ## The data booklet is allowed in the exam. Use it properly
 
-Both subjects give you a data booklet. It is not a shortcut or a cheat sheet — it is part of the exam. The mistake is meeting it for the first time in the actual exam.
+Both subjects give you a data booklet. It is not a shortcut or a cheat sheet, it is part of the exam. The mistake is meeting it for the first time in the actual exam.
 
 - Do every practice paper **with the booklet open from the start**. Flicking to the right table should feel boring by May.
 - Learn what is in there and what is not. Chemistry booklets typically include periodic-table data, spectroscopic data, constants and equations. Biology booklets include things like the genetic code and standard values. Knowing the layout saves minutes.
@@ -46,7 +46,7 @@ A useful exercise: take one past paper and write next to each question which boo
 
 Highlighting notes feels productive and changes very little. Try this loop instead.
 
-**After each topic, make a one-page "what went wrong" sheet.** Not a summary — a list of the specific things you got wrong on questions, with the correct approach written beside them. This page is worth more than six pages of neat notes.
+**After each topic, make a one-page "what went wrong" sheet.** Not a summary, a list of the specific things you got wrong on questions, with the correct approach written beside them. This page is worth more than six pages of neat notes.
 
 **Use spaced repetition for small facts only.** Anki or RemNote works well for definitions, lewis structures, enzyme types, ion equations. Keep each card to one idea. Do not put a whole paragraph on a card and call it recall.
 

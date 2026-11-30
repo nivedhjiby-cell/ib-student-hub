@@ -28,15 +28,15 @@ An original example: a unit on food and community might have you read a short ar
 
 The current Language B guide has first assessment 2020. An updated course has first teaching in August 2027 and first assessment in 2029. During that changeover, ask your teacher / check your current IB subject guide which version your year group follows.
 
-## HL vs SL: what actually differs
+## HL vs SL: what differs
 
-Both levels exist. The clear structural difference is that **HL students study two literary works originally written in the target language** — here, Spanish. SL students do not have that literature requirement. HL also covers more language and more demanding material, so it asks for more time each week.
+Both levels exist. The clear structural difference is that **HL students study two literary works originally written in the target language**, here, Spanish. SL students do not have that literature requirement. HL also covers more language and more demanding material, so it asks for more time each week.
 
 The literature part is the part students most often misjudge. At HL you are reading in Spanish and then discussing what you read in Spanish. That is a different skill from getting a good grade in a school Spanish class. Choose HL if you are prepared to read regularly in Spanish, not simply because you find the language easy.
 
 Both levels are marked 1–7 and contribute the same number of points to your diploma. HL earns no extra points; it is a longer and deeper course.
 
-For complete or near-complete beginners there is a separate **Spanish ab initio** course, which is SL only. It is a different course from Spanish B. Whether your school offers ab initio is school-dependent — ask your coordinator.
+For complete or near-complete beginners there is a separate **Spanish ab initio** course, which is SL only. It is a different course from Spanish B. Whether your school offers ab initio is school-dependent, ask your coordinator.
 
 ## How it is assessed
 
@@ -86,7 +86,7 @@ Watch the total load if you take several demanding HLs. HL Spanish involves read
 
 ## University notes
 
-A good language grade helps with degrees in languages, international relations, translation, history and many humanities courses. Some universities specify a minimum grade in a Group 2 language, and a few prefer HL. Requirements vary between countries and institutions, so read the entry page for the course you are actually applying to. If it is vague, email admissions and ask.
+A good language grade helps with degrees in languages, international relations, translation, history and many humanities courses. Some universities specify a minimum grade in a Group 2 language, and a few prefer HL. Requirements vary between countries and institutions, so read the entry page for the course you are applying to. If it is vague, email admissions and ask.
 
 ## Internal assessment
 

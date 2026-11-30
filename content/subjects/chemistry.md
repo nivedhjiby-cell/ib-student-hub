@@ -1,6 +1,6 @@
 ---
 title: "Chemistry"
-description: "A plain-English guide to IB Chemistry: what it covers, how SL and HL differ, and how the internal assessment fits in."
+description: "A plain language guide to IB Chemistry: what it covers, how SL and HL differ, and how the internal assessment fits in."
 slug: "chemistry"
 group: "Sciences"
 levels: "SL & HL"
@@ -26,7 +26,7 @@ This page describes the course with first assessment in 2025, published in Febru
 
 The two organising ideas are not separate silos. Structure helps explain reactivity, and reactions are often your evidence for structure. Making those links early makes the course much smaller.
 
-## HL vs SL: what actually differs
+## HL vs SL: what differs
 
 SL and HL share a common core. HL adds mathematical content and extra topics, and goes deeper into material that SL treats more lightly. You will often be in the same lessons, but HL has new material on top.
 
@@ -69,7 +69,7 @@ How much homework your school sets is school-dependent, so ask your teacher what
 Explain ideas in words before reaching for equations. If you cannot say what a calculation means, the numbers will not stick.
 
 - **Practise calculations regularly**, showing every step and the units.
-- **Use official past-paper-style questions** supplied by your school or IB, and mark them honestly.
+- **Use official past-paper-style questions** supplied by your school or IB, and mark them.
 - **Connect structure to reactivity** whenever you can. Each link is one less thing to memorise separately.
 - **Keep an error list** of the mistakes you repeat and revisit it weekly.
 
@@ -89,7 +89,7 @@ Chemistry is often useful for chemistry itself, medicine, engineering, materials
 
 The chemistry internal assessment is a scientific investigation worth 20% of your grade. You formulate the research question and write a report of at most 3,000 words. Your teacher marks it and the IB externally moderates the marking.
 
-For the criteria in plain English, a step-by-step plan, a timeline and example topic styles, see [the chemistry IA guide](/ib-student-hub/subjects/chemistry/ia).
+For the criteria in plain language, a step-by-step plan, a timeline and example topic styles, see [the chemistry IA guide](/ib-student-hub/subjects/chemistry/ia).
 
 ## Official resources
 

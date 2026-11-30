@@ -1,6 +1,6 @@
 ---
 title: "English A: Language and Literature"
-description: "A plain-English guide to the two English A courses, what they cover, and how SL and HL differ."
+description: "A plain language guide to the two English A courses, what they cover, and how SL and HL differ."
 slug: "english-a"
 group: "Studies in language and literature"
 levels: "SL & HL"
@@ -18,27 +18,27 @@ order: 1
 
 ## What the course covers
 
-Group 1 is your "Language A" slot — normally the language you are strongest in. For English speakers that usually means one of the two English A courses. They sound similar but they are different courses, not the same thing with two labels.
+Group 1 is your "Language A" slot, normally the language you are strongest in. For English speakers that usually means one of the two English A courses. They sound similar but they are different courses, not the same thing with two labels.
 
 **Language A: literature** studies literary texts only. Think novels, plays, poems and short stories. You read a set number of works, look closely at how they are written, and discuss and write about them.
 
 **Language A: language and literature** studies both literary texts and non-literary texts in a variety of media. A non-literary text is simply something made to do a job rather than to be a work of art: a speech, a news report, an advert, a blog post, a poster or a short video clip. So one unit might pair a novel with a news article that covers the same event, and ask how each one shapes your view of it.
 
-A small original example: you might compare a poem about leaving home with a travel magazine article about the same place. One uses rhythm and images; the other uses selected photos and persuasive captions. Both are trying to make you feel something — they just use different tools.
+A small original example: you might compare a poem about leaving home with a travel magazine article about the same place. One uses rhythm and images; the other uses selected photos and persuasive captions. Both are trying to make you feel something, they just use different tools.
 
-Both courses are offered at SL and HL, but not every school offers both — check with your teacher early.
+Both courses are offered at SL and HL, but not every school offers both, check with your teacher early.
 
-## HL vs SL: what actually differs
+## HL vs SL: what differs
 
 SL students study at least four literary works; HL students study at least six. HL also means more teaching time, more depth, and exam questions that expect you to hold several ideas or texts in your head at once. In language and literature specifically, HL gives more space to non-literary texts and to comparing how meaning is made across different media.
 
-The grading scale does not change. Both levels are marked 1–7 and both contribute the same points to your diploma. An SL 7 is worth exactly as much as an HL 7. HL is not "worth more" — it is longer and deeper. Pick HL because you enjoy close reading and can keep up with the reading load, not because the letters look better on a report.
+The grading scale does not change. Both levels are marked 1–7 and both contribute the same points to your diploma. An SL 7 is worth exactly as much as an HL 7. HL is not "worth more", it is longer and deeper. Pick HL because you enjoy close reading and can keep up with the reading load, not because the letters look better on a report.
 
-One useful route to know about: **school-supported self-taught** is available for Literature SL. If your school cannot run a particular Language A course, that may be an option. It is a real commitment, so read the guide first — see [self-taught languages](/ib-student-hub/guides/self-taught-languages).
+One useful route to know about: **school-supported self-taught** is available for Literature SL. If your school cannot run a particular Language A course, that may be an option. It is a real commitment, so read the guide first, see [self-taught languages](/ib-student-hub/guides/self-taught-languages).
 
 ## How it is assessed
 
-English A is assessed in two ways: external exams and an internal assessment. The internal assessment is an **individual oral** — a one-to-one conversation with your teacher, not a written report.
+English A is assessed in two ways: external exams and an internal assessment. The internal assessment is an **individual oral**, a one-to-one conversation with your teacher, not a written report.
 
 The exact number of exam papers, their timing and their weighting depend on which course and level you take, and the guides differ between the 2026 language and literature course and the earlier literature course. Ask your teacher / check your current IB subject guide for the paper structure that applies to you. Do not assume papers are shared between the two courses.
 
@@ -46,7 +46,7 @@ What stays steady is the skill being tested: reading closely, understanding how 
 
 ## Who it suits / who should think twice
 
-It suits students who like reading, notice small details, and enjoy talking about what a text really means. You do not have to be a confident public speaker — the oral is one-to-one with your teacher. But you do need to be willing to read several full works across the two years and to say an opinion out loud, then back it up.
+It suits students who like reading, notice small details, and enjoy talking about what a text really means. You do not have to be a confident public speaker, the oral is one-to-one with your teacher. But you do need to be willing to read several full works across the two years and to say an opinion out loud, then back it up.
 
 Think twice if you strongly dislike reading, if you only ever skim set texts, or if being asked "why?" about your own opinion makes you freeze. Those are skills you can build, but they are the core of the course, so they are worth being honest about before you commit to HL.
 
@@ -69,7 +69,7 @@ A manageable rhythm is to read a little every week rather than cram before each 
 Keep one simple notebook per course. For each text, write down:
 
 1. A one-sentence version of what you think the text is really about.
-2. Six to ten short quotations you actually understand and can explain.
+2. Six to ten short quotations you understand and can explain.
 3. Two or three things the writer or speaker does with language, form or structure.
 4. One question you would genuinely like to discuss in class.
 
@@ -83,11 +83,11 @@ The thing to watch is total reading load. Three essay-heavy HL subjects can be a
 
 ## University notes
 
-English A is useful preparation for courses in English, law, journalism, media, communications, history and philosophy. For most university courses you do not need English A at HL — a strong grade matters more than the level. If you are aiming at a specific literature or writing programme, check its entry page directly, because requirements vary by country and institution.
+English A is useful preparation for courses in English, law, journalism, media, communications, history and philosophy. For most university courses you do not need English A at HL, a strong grade matters more than the level. If you are aiming at a specific literature or writing programme, check its entry page directly, because requirements vary by country and institution.
 
 ## Internal assessment
 
-The internal assessment is an individual oral. It is marked by your teacher and externally moderated by the IB. Because it is a conversation about texts you have studied, the best preparation is steady reading and regular low-stakes practice speaking — not memorising a script.
+The internal assessment is an individual oral. It is marked by your teacher and externally moderated by the IB. Because it is a conversation about texts you have studied, the best preparation is steady reading and regular low-stakes practice speaking, not memorising a script.
 
 The full breakdown is in [the English A IA guide](/ib-student-hub/subjects/english-a/ia).
 

@@ -1,5 +1,5 @@
 ---
-title: "CAS Without the Stress: Turning Everyday Hobbies, Sports, and Volunteering into Reflections"
+title: "CAS is mostly what you already do"
 description: "CAS is not a second job. Here is how to recognise the Creativity, Activity and Service you already do, write reflections in five minutes, and handle the project without drama."
 pubDate: 2026-10-27
 updatedDate: 2026-11-30
@@ -15,9 +15,9 @@ CAS has a reputation for being a spreadsheet sport. People talk about "getting t
 
 CAS stands for **Creativity, Activity, Service**. It has no grade and adds no points. Your school confirms completion. The whole thing is designed to make you notice what you are already doing and think about it for a few minutes.
 
-## What you actually need
+## What you need
 
-Across the two years you take part in experiences in all three strands, complete a **CAS project** — a collaborative, sustained piece of work, usually planned for at least about a month — and write **reflections**. Your school will tell you how many reflections they expect; many ask for around eight, but check with your CAS coordinator rather than trusting a number from the internet.
+Across the two years you take part in experiences in all three strands, complete a **CAS project**, a collaborative, sustained piece of work, usually planned for at least about a month, and write **reflections**. Your school will tell you how many reflections they expect; many ask for around eight, but check with your CAS coordinator rather than trusting a number from the internet.
 
 That is it. No hours target in the official requirements. No certificate for the most volunteering.
 
@@ -37,7 +37,7 @@ Most students have three or four CAS experiences sitting in their normal week an
 | Set design for the school play | Creativity |
 | A weekend hike with friends | Activity |
 
-The test is not "was this impressive?" It is "did I do something, and can I reflect on it honestly?" A regular habit counts because it shows commitment, which is the whole idea.
+The test is not "was this impressive?" It is "did I do something, and can I reflect on it?" A regular habit counts because it shows commitment, which is the whole idea.
 
 ## Reflections in five minutes
 
@@ -50,9 +50,9 @@ A reflection is not a diary entry and not an essay. Answer six questions in a fe
 5. Which **skills** did I use or build?
 6. What would I do **differently** next time?
 
-Specific beats polished. "I learned to be patient" is a sentence nobody can learn from. "I got frustrated when the Year 7 group stopped listening, so I split them into pairs and asked each pair to explain the answer back to me — that worked better" is a reflection.
+Specific beats polished. "I learned to be patient" is a sentence nobody can learn from. "I got frustrated when the Year 7 group stopped listening, so I split them into pairs and asked each pair to explain the answer back to me, that worked better" is a reflection.
 
-Include the awkward bits. A session that went badly, a plan that failed, a moment where you would rather have been anywhere else — those often produce the most useful reflections, because you actually changed something afterwards.
+Include the awkward bits. A session that went badly, a plan that failed, a moment where you would rather have been anywhere else, those often produce the most useful reflections, because you changed something afterwards.
 
 **A template you can reuse:**
 
@@ -70,10 +70,10 @@ The project is the part people overbuild. It does not need to be a school-wide f
 
 It needs to be:
 
-- **collaborative** — at least one other person is properly involved;
-- **sustained** — planned and revisited over roughly a month or more;
-- **real** — it does something for someone or produces something;
-- **reflected on** — you log the planning, the doing, and the outcome.
+- **collaborative**, at least one other person is properly involved;
+- **sustained**, planned and revisited over roughly a month or more;
+- **real**, it does something for someone or produces something;
+- **reflected on**, you log the planning, the doing, and the outcome.
 
 Ideas that stay manageable:
 
@@ -83,7 +83,7 @@ Ideas that stay manageable:
 - Planting and maintaining one garden bed at school.
 - A short video or guide for a cause your school already cares about.
 
-Pick something you can actually keep doing. A project that runs for four relaxed weeks is better than an ambitious one abandoned in week two. Write down your roles at the start — who does what — because "we all did everything" is hard to reflect on.
+Pick something you can keep doing. A project that runs for four relaxed weeks is better than an ambitious one abandoned in week two. Write down your roles at the start, who does what, because "we all did everything" is hard to reflect on.
 
 ## The traps
 

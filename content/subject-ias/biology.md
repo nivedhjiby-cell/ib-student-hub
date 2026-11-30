@@ -13,7 +13,7 @@ officialLinks:
 order: 1
 ---
 
-## What the IA actually is
+## What the IA is
 
 The internal assessment (IA) is a scientific investigation you plan and carry out yourself. It is worth 20% of your final Biology grade. Unlike a normal school experiment, nobody gives you the question or method: you formulate the question, collect the data and write it up.
 
@@ -29,12 +29,12 @@ The research question must be yours. That does not mean it has to be brand-new r
 
 Show your method clearly enough for someone else to repeat it, present your processed data and discuss what it means. Tables and graphs are part of the report.
 
-## Assessment criteria in plain English
+## Assessment criteria in plain language
 
 The IA is marked on your inquiry skills, grouped into three broad areas. I am paraphrasing here; read the current subject guide for the exact wording.
 
-- **Exploring and designing.** Is the question focused and researchable? Have you explained why it is worth asking, identified what you change and measure, and planned a method that could actually answer it? Safety and practical limits belong here too.
-- **Collecting and processing data.** Did you collect enough relevant data, record it honestly and process it sensibly? This is where uncertainties, repeats, tables and graphs matter.
+- **Exploring and designing.** Is the question focused and researchable? Have you explained why it is worth asking, identified what you change and measure, and planned a method that could answer it? Safety and practical limits belong here too.
+- **Collecting and processing data.** Did you collect enough relevant data, record it and process it sensibly? This is where uncertainties, repeats, tables and graphs matter.
 - **Concluding and evaluating.** Do your conclusions follow from your data? Do you understand random error (scatter you can reduce by repeating) and systematic error (a bias that pushes results the same way)? Can you discuss reliability and validity and suggest improvements that are realistic?
 
 You do not need a flawless experiment. You do need to understand the strengths and weaknesses of the one you ran.
@@ -74,7 +74,7 @@ These examples are invented for this guide, not questions from IB materials.
 | Style | Investigation idea | Why |
 | --- | --- | --- |
 | GOOD | Does the concentration of a dissolved sugar solution change the time it takes yeast to produce a set volume of gas? | One clear input, one measurable outcome, simple to repeat. |
-| GOOD | How does the length of daily light exposure affect the number of new leaves on duckweed over one week? | A manageable living system and a count you can actually collect. |
+| GOOD | How does the length of daily light exposure affect the number of new leaves on duckweed over one week? | A manageable living system and a count you can collect. |
 | WEAK | What is photosynthesis? | A topic, not a question; there is nothing to compare or measure. |
 | WEAK | Do plants prefer classical music? | "Prefer" is undefined and too many variables are uncontrolled. |
 

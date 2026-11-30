@@ -20,13 +20,13 @@ order: 4
 
 Global politics is a Group 3 subject about how people organise power and solve shared problems. It looks at local, national and international levels, and at the big questions underneath them: who has power, whose voices count, and how decisions get made.
 
-The current guide has first assessment 2026. The course is built around a small number of core ideas — things like power, sovereignty, legitimacy, human rights and development — and then applies them to real situations. You study both how political systems work and how individuals and groups try to change them.
+The current guide has first assessment 2026. The course is built around a small number of core ideas, things like power, sovereignty, legitimacy, human rights and development, and then applies them to real situations. You study both how political systems work and how individuals and groups try to change them.
 
 An invented example to show the style: imagine a town council proposing a late-night bus service. A global politics class might ask who benefits, who pays, how residents were consulted, which level of government is responsible, and whether a campaign group framed the issue fairly. The same habits of questioning then scale up to national or international cases.
 
 You will meet a range of perspectives. The aim is not to memorise one "correct" opinion but to understand why different people see the same issue differently, and to support your own view with evidence.
 
-## HL vs SL: what actually differs
+## HL vs SL: what differs
 
 Both levels share the core ideas, but HL goes further and has an extra exam paper.
 
@@ -41,11 +41,11 @@ Both levels are marked 1–7 and contribute the same points to the diploma. HL i
 
 Assessment is partly external exams and partly the internal engagement project.
 
-The external papers test different skills. Paper 1 focuses on the core concepts and how you apply them. Paper 2 uses source material and asks you to analyse and evaluate it. Paper 3 at HL asks for greater depth and synthesis across the course. For exact details of what each paper contains, ask your teacher / check your current IB subject guide — the guide is the authority.
+The external papers test different skills. Paper 1 focuses on the core concepts and how you apply them. Paper 2 uses source material and asks you to analyse and evaluate it. Paper 3 at HL asks for greater depth and synthesis across the course. For exact details of what each paper contains, ask your teacher / check your current IB subject guide, the guide is the authority.
 
 The internal assessment is an **engagement project**. You choose a political issue, research it, and engage with people involved, then write a report. It is internally assessed by your teacher and externally moderated by the IB.
 
-The report includes a justification for your choice, your methodology, links to course content, a description of your engagement activities, and analysis and synthesis. At HL you also include a recommendation. There is no word count given here — ask your teacher / check your current IB subject guide for the current limit, because it is set in the guide.
+The report includes a justification for your choice, your methodology, links to course content, a description of your engagement activities, and analysis and synthesis. At HL you also include a recommendation. There is no word count given here, ask your teacher / check your current IB subject guide for the current limit, because it is set in the guide.
 
 ## Who it suits / who should think twice
 
@@ -69,7 +69,7 @@ A good weekly habit is to follow one or two reliable news sources and note how a
 
 ## How to revise
 
-Start with the core concepts. For each one, write a plain-English definition in your own words, then attach two examples: one local and one international. That makes the idea usable in an exam instead of just recognisable.
+Start with the core concepts. For each one, write a plain language definition in your own words, then attach two examples: one local and one international. That makes the idea usable in an exam instead of just recognisable.
 
 For source work, practise asking four questions of any material: who made this, why, for whom, and what is left out. This habit helps in Paper 2 and in the engagement project.
 

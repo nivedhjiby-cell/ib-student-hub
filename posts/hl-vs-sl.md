@@ -1,6 +1,6 @@
 ---
-title: "HL vs. SL: How to Pick Your IB Subjects Without Burning Out"
-description: "A practical way to choose higher-level and standard-level subjects — what actually changes, what universities care about, and the traps that wreck timetables."
+title: "Choosing HL or SL without burning out"
+description: "A practical way to choose higher-level and standard-level subjects, what changes, what universities care about, and the traps that wreck timetables."
 pubDate: 2026-11-24
 updatedDate: 2026-11-30
 lastChecked: 2026-11-30
@@ -8,31 +8,31 @@ category: "IB Survival"
 tags: ["IB Survival"]
 readTime: "7 min"
 featured: true
-tldr: "HL means about 240 hours instead of 150, on the same 1–7 scale. Pick HL for subjects a university course needs or that you can genuinely sustain for two years — not for the badge. Most people are happiest on 3 HL + 3 SL."
+tldr: "HL means about 240 hours instead of 150, on the same 1–7 scale. Pick HL for subjects a university course needs or that you can genuinely sustain for two years, not for the badge. Most people are happiest on 3 HL + 3 SL."
 ---
 
 You will probably be asked to choose your subjects before you have sat a single IB exam. That is awkward, because most people cannot tell what "two years of HL Chemistry" feels like until they are already in it.
 
 Here is the honest version: the decision matters, but it is not irreversible, and it is not a prediction of your future. It is a timetable decision with some consequences.
 
-## What actually changes between HL and SL
+## What changes between HL and SL
 
 HL subjects have roughly **240 teaching hours**; SL subjects have roughly **150**. Extra content, more depth, and exam questions that expect you to hold several ideas at once.
 
-What does *not* change is the grading. Both levels are marked 1–7, and both contribute the same number of points to your diploma. An SL 7 is worth exactly as much as an HL 7. The IB is deliberate about this — breadth counts.
+What does *not* change is the grading. Both levels are marked 1–7, and both contribute the same number of points to your diploma. An SL 7 is worth exactly as much as an HL 7. The IB is deliberate about this, breadth counts.
 
 So "HL is harder" is only half true. HL is *longer and deeper*. For some people that makes it more interesting, because you finally get to the good part of a subject. For others it turns the thing they liked into the thing they dread on Sunday night.
 
 ## The three things that should drive the choice
 
-### 1. What the course you want actually requires
+### 1. What the course you want requires
 
 Start with the university course page, not a Reddit thread. Requirements differ wildly between countries and institutions:
 
 - Medicine and biomedical courses often ask for **HL Chemistry**, sometimes HL Biology too.
 - Engineering and computer science courses may specify **HL Maths**, often Analysis and Approaches.
 - Humanities courses rarely demand HL in a specific subject, but may prefer one in a related field.
-- Some courses say "HL in two subjects from group X" — easy to miss if you only skim the entry requirements.
+- Some courses say "HL in two subjects from group X", easy to miss if you only skim the entry requirements.
 
 If the website is vague, email admissions. A two-line reply is worth more than forty minutes of forum scrolling. And if you genuinely do not know what you want to study, do not force HL in a subject you hate just in case. Keep options open instead.
 
@@ -61,7 +61,7 @@ The standard combination is **three HL and three SL**. The IB also allows four H
 | 4 HL + 2 SL | Doable if all four are genuinely strong interests. Your timetable will feel full. |
 | 2 HL + 4 SL | Valid for the diploma, but some competitive courses expect more HL depth. Check first. |
 
-One detail people miss: for the HL minimum of 12 points, **only the best three HL grades count** if you take four HL subjects. That sounds like a loophole. It is not — you still study and sit all four exams.
+One detail people miss: for the HL minimum of 12 points, **only the best three HL grades count** if you take four HL subjects. That sounds like a loophole. It is not, you still study and sit all four exams.
 
 Try to spread HL subjects across different kinds of work. Four essay-heavy HLs is its own kind of burnout, even if each one is a subject you like.
 
@@ -77,7 +77,7 @@ Try to spread HL subjects across different kinds of work. Four essay-heavy HLs i
 
 Write down every subject you are considering and score each one from 1 to 5 on five questions:
 
-1. How interested am I, honestly?
+1. How interested am I,?
 2. How well do I work with this teacher?
 3. How strong am I at this kind of work?
 4. Does my likely course need it at HL?

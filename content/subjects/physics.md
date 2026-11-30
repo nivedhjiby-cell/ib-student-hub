@@ -1,6 +1,6 @@
 ---
 title: "Physics"
-description: "A plain-English guide to the first-assessment-2025 IB Physics course: topics, SL versus HL, assessment and the IA."
+description: "A plain language guide to the first-assessment-2025 IB Physics course: topics, SL versus HL, assessment and the IA."
 slug: "physics"
 group: "Sciences"
 levels: "SL & HL"
@@ -24,7 +24,7 @@ The first-assessment-2025 course is organised around five topics: A Space, time 
 
 The topics are taught through concepts that recur, so an idea from motion can reappear when you look at waves or fields. You will spend a lot of time connecting a picture or a model to an equation and then to a measurement.
 
-## HL vs SL: what actually differs
+## HL vs SL: what differs
 
 HL covers the same five topics as SL but with greater depth and some HL-only subtopics. You will share lessons, then HL students do extra material on top. Check your current IB subject guide for the exact HL content on your course rather than relying on an older list.
 
@@ -87,7 +87,7 @@ Physics can be useful for engineering, physical sciences, computer science and r
 
 The physics internal assessment is a scientific investigation worth 20% of your grade. You formulate the research question and write a report of at most 3,000 words, which your teacher marks and the IB externally moderates.
 
-For the criteria in plain English, a step-by-step plan, a timeline and example topic styles, see [the physics IA guide](/ib-student-hub/subjects/physics/ia).
+For the criteria in plain language, a step-by-step plan, a timeline and example topic styles, see [the physics IA guide](/ib-student-hub/subjects/physics/ia).
 
 ## Official resources
 

@@ -15,13 +15,13 @@ officialLinks:
 order: 1
 ---
 
-## What the IA actually is
+## What the IA is
 
-The internal assessment for IB Computer Science is one task called the computational solution. You choose a real-world problem, then design, build and evaluate a computational solution to it. The result is a working computational artefact — usually a program — plus documentation of the work you did.
+The internal assessment for IB Computer Science is one task called the computational solution. You choose a real-world problem, then design, build and evaluate a computational solution to it. The result is a working computational artefact, usually a program, plus documentation of the work you did.
 
 This is new-course content, first assessed in May 2027. Check your current IB subject guide before you start, because older resources describe a different assessment.
 
-The key point: this is not a lab report, and it is not judged only on how impressive the program looks. The focus is your computational thinking process — analysing the problem, breaking it down, designing an algorithm, testing and improving it. Documentation shows that process.
+The key point: this is not a lab report, and it is not judged only on how impressive the program looks. The focus is your computational thinking process, analysing the problem, breaking it down, designing an algorithm, testing and improving it. Documentation shows that process.
 
 The task is worth 30 marks, internally assessed and externally moderated, with 35 hours allocated at both SL and HL. That time budget hints at the scale: substantial, but not enormous.
 
@@ -31,13 +31,13 @@ Check your current IB subject guide for the exact required format and any length
 
 Your school may set its own format and deadlines, so ask early and follow any template.
 
-## Assessment criteria in plain English
+## Assessment criteria in plain language
 
 Check your current IB subject guide for the exact wording. Broadly, the thinking rewarded includes:
 
 - **Problem definition.** Have you chosen a real problem and described it clearly? Is the scope sensible?
 - **Analysis and design.** Have you broken the problem down, identified the data and logic involved, and planned an approach?
-- **Development.** Does the artefact actually work? Is the code organised and understandable?
+- **Development.** Does the artefact work? Is the code organised and understandable?
 - **Testing and evaluation.** Have you tested it properly, found issues and improved it? Do you say how well it solves the original problem?
 - **Communication.** Is the documentation clear, and are any outside sources credited?
 
@@ -46,7 +46,7 @@ Exact criterion names and mark allocations are in your subject guide. Marks go t
 ## How marks are lost
 
 - **Choosing a topic that is too big.** "An app that does everything" never finishes. A small tool that works is much better.
-- **No working artefact.** The solution needs to actually run. If it is only a design on paper, a lot is missing.
+- **No working artefact.** The solution needs to run. If it is only a design on paper, a lot is missing.
 - **Treating it as a lab report.** Long written sections with no real development and testing do not show computational thinking.
 - **Thin documentation.** If you do not record the decisions you made, the assessor cannot see your process.
 - **No testing evidence.** Saying "it works" is not enough. Show what you tested and what you changed.
@@ -55,14 +55,14 @@ Exact criterion names and mark allocations are in your subject guide. Marks go t
 
 ## Step by step: topic to final draft
 
-1. **Look for a real problem near you.** Something you notice at school — a slow process, a tedious task, hard-to-read data.
+1. **Look for a real problem near you.** Something you notice at school, a slow process, a tedious task, hard-to-read data.
 2. **Write down what the solution should do.** One or two sentences. If you need a page, the problem is too big.
 3. **Check the language and tools.** Programming can be in Java or Python, but your school may teach only one. Ask what you can use.
 4. **Break it down.** List the inputs, the processing and the outputs. Sketch the main parts of the program.
 5. **Build a small working version first.** Get something running, then improve it.
-6. **Keep a log as you go.** Note decisions, problems, tests and fixes — this becomes your documentation.
+6. **Keep a log as you go.** Note decisions, problems, tests and fixes, this becomes your documentation.
 7. **Test properly.** Try normal cases and awkward cases. Record what happened and what you changed.
-8. **Evaluate honestly.** Say what works, what does not, and what you would do differently.
+8. **Evaluate.** Say what works, what does not, and what you would do differently.
 9. **Finish the documentation.** Show the thinking, not just a user manual.
 10. **Check the guide and submit.** Confirm format and length for your cohort first.
 
@@ -96,7 +96,7 @@ These are invented examples, not topics from IB materials. Ask your teacher whet
 - [ ] The artefact runs and can be demonstrated.
 - [ ] Documentation explains the thinking process: analysis, design, development, testing.
 - [ ] Testing is recorded, including problems found and fixed.
-- [ ] Evaluation says honestly how well the solution solves the problem.
+- [ ] Evaluation says how well the solution solves the problem.
 - [ ] Outside code, libraries and ideas are credited.
 - [ ] The submission matches your current IB subject guide and your school's format.
 - [ ] You have had feedback and improved the work.
@@ -104,7 +104,7 @@ These are invented examples, not topics from IB materials. Ask your teacher whet
 
 ## Academic honesty and referencing
 
-This is student advice, not official IB rules — for the real rules, read your current IB subject guide and your school's policy.
+This is student advice, not official IB rules, for the real rules, read your current IB subject guide and your school's policy.
 
 - Credit any code, library, tutorial, image or idea that is not your own.
 - If you adapt someone else's code, say where it came from and what you changed.

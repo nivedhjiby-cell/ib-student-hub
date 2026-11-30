@@ -1,18 +1,24 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
-import { CATEGORIES, withBase } from '../utils/site';
-import { MAX_POINTS, PASS_MARK, CORE_GRADES, SUBJECT_GRADES, evaluateDiploma } from '../utils/ibPoints.js';
+import { withBase } from '../utils/site';
+import {
 
-const posts = (await getCollection('posts', ({ data }) => data.featured))
+  MAX_POINTS,
+  PASS_MARK,
+
+  evaluateDiploma,
+} from '../utils/ibPoints.js';
+import { CREATOR_COUNT, formatDate } from '../utils/site';
+
+const posts = (await getCollection('posts'))
   .sort((a, b) => (a.data.pubDate > b.data.pubDate ? -1 : 1));
-const subjects = (await getCollection('subjects')).sort((a, b) => a.data.order - b.data.order);
+const featured = posts.filter((p) => p.data.featured);
+const latest = (featured.length ? featured : posts).slice(0, 5);
+const subjectsList = (await getCollection('subjects')).sort((a, b) => a.data.order - b.data.order);
 
-// Single source of truth for the hero preview. Keep the maths in one place so
-// the displayed total, breakdown and bar width cannot drift apart.
-const coreGrades = CORE_GRADES;
-const grades = SUBJECT_GRADES;
+
+
 const heroExample = {
   subjects: [5, 6, 5, 5, 6, 4],
   levels: ['HL', 'SL', 'HL', 'HL', 'SL', 'SL'],
@@ -34,399 +40,99 @@ const heroPassMark = PASS_MARK;
 ---
 
 <BaseLayout
-  title="IB Blueprint — Guides & Tools for IB Diploma Students"
-  description="What the IB Diploma actually is, who it is for, and honest guides plus free tools for students doing it."
+  title="IB Diploma guides and tools"
+  description="A guide to the IB Diploma for incoming and current students. Plain explanations, a points calculator, and a list of free resources."
 >
-  <!-- Hero -->
-  <section class="relative overflow-hidden pb-10 pt-16 sm:pt-24">
-    <div class="wrap grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
-      <div>
-        <p class="eyebrow flex items-center gap-3">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-rosewood shadow-[0_0_12px_#8b3a3a]"></span>
-          The independent IB companion
-        </p>
-
-        <h1 class="section-title mt-6 text-[3.15rem] leading-[0.98] sm:text-[4.6rem] lg:text-[5.1rem]">
-          The IB,<br />
-          <span class="gradient-text">mapped out.</span>
-        </h1>
-
-        <p class="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-muted sm:text-[1.15rem]">
-          Subject choices, 4,000-word essays, lab reports, and a points total that quietly decides
-          everything. Clear guides and free tools for people actually doing the Diploma — written
-          without the jargon.
-        </p>
-
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a href="#guides" class="btn btn-primary">
-            Read the guides
-            <span aria-hidden="true">↘</span>
-          </a>
-          <a href={withBase('/tools')} class="btn btn-ghost">
-            Open the tools
-            <span aria-hidden="true" class="text-pink">→</span>
-          </a>
-        </div>
-
-        <dl class="mono mt-11 flex flex-wrap gap-x-9 gap-y-4 border-t border-line pt-6 text-[0.74rem]">
-          <div>
-            <dt class="text-muted">SUBJECTS</dt>
-            <dd class="mt-1 text-lg font-semibold text-ink">6</dd>
-          </div>
-          <div>
-            <dt class="text-muted">MAX POINTS</dt>
-            <dd class="mt-1 text-lg font-semibold text-ink">45</dd>
-          </div>
-          <div>
-            <dt class="text-muted">TO PASS</dt>
-            <dd class="mt-1 text-lg font-semibold text-lime">24</dd>
-          </div>
-          <div>
-            <dt class="text-muted">CORE BONUS</dt>
-            <dd class="mt-1 text-lg font-semibold text-pink">+3</dd>
-          </div>
-        </dl>
-      </div>
-
-      <!-- Decorative, but factually useful, score preview -->
-      <div class="card relative overflow-hidden p-1.5">
-        <div class="hero-panel rounded-[0.85rem] bg-panel p-6">
-          <div class="flex items-center gap-2 border-b border-line pb-4">
-            <span class="h-2 w-2 rounded-full bg-pink/70"></span>
-            <span class="h-2 w-2 rounded-full bg-aqua/70"></span>
-            <span class="h-2 w-2 rounded-full bg-jade/70"></span>
-            <span class="mono ml-2 text-[0.68rem] text-muted">ib://diploma.preview</span>
-          </div>
-
-          <div class="mt-7">
-            <p class="mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">Projected total</p>
-            <div class="mt-2 flex items-end gap-2">
-              <span class="font-[var(--font-display)] text-[4.6rem] font-bold leading-none tracking-tight text-ink" data-hero-total>{heroTotal}</span>
-              <span class="mono mb-2 text-sm text-muted">/ {heroMax}</span>
-            </div>
-            <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-ink/[0.07]">
-              <div class="h-full rounded-full bg-gradient-to-r from-rosewood to-navy" data-hero-bar style={`width:${(heroTotal / heroMax) * 100}%`}></div>
-            </div>
-            <p class="mono mt-2 text-[0.68rem] text-lime" data-hero-delta>● {heroTotal - heroPassMark} points above the {heroPassMark}-point line</p>
-          </div>
-
-          <div class="mono mt-7 border-t border-line pt-5">
-            <p class="mb-2 text-[0.66rem] uppercase tracking-[0.14em] text-muted">Your six grades</p>
-            <div class="grid grid-cols-3 gap-2">
-              {heroExample.subjects.map((grade, i) => (
-                <label>
-                  <span class="sr-only">Subject {i + 1} grade ({heroExample.levels[i]})</span>
-                  <select class="field !px-1 !py-1 !text-center !text-[0.75rem]" data-mini-grade aria-label={`Subject ${i + 1} grade`}>
-                    {grades.map((g) => <option value={g} selected={g === grade}>{g === 0 ? '–' : g}</option>)}
-                    <option value="N">N</option>
-                  </select>
-                </label>
-              ))}
-            </div>
-            <div class="mt-3 grid grid-cols-2 gap-2">
-              <label>
-                <span class="mb-1 block text-[0.62rem] uppercase tracking-wider text-muted">EE</span>
-                <select id="mini-ee" class="field !py-1 !text-[0.75rem]">
-                  {coreGrades.map((g) => <option value={g} selected={g === heroExample.ee}>{g}</option>)}
-                </select>
-              </label>
-              <label>
-                <span class="mb-1 block text-[0.62rem] uppercase tracking-wider text-muted">TOK</span>
-                <select id="mini-tok" class="field !py-1 !text-[0.75rem]">
-                  {coreGrades.map((g) => <option value={g} selected={g === heroExample.tok}>{g}</option>)}
-                </select>
-              </label>
-            </div>
-            <label class="mt-3 flex items-center gap-2.5 text-[0.78rem] text-ink">
-              <input id="mini-cas" type="checkbox" checked /> CAS complete
-            </label>
-            <div class="mt-4 flex justify-between border-t border-line pt-4 text-[0.78rem]">
-              <span class="text-muted">Subjects <span class="text-ink" data-hero-subjects>{heroSubjectPoints} pts</span></span>
-              <span class="text-muted">Core <span class="text-violet" data-hero-core>+{heroCorePoints} pts</span></span>
-            </div>
-          </div>
-
-          <div class="mt-6 rounded-lg border border-line bg-ink/[0.025] p-4">
-            <p class="mono text-[0.66rem] uppercase tracking-[0.14em] text-muted">Still matters</p>
-            <p class="mt-2 text-[0.82rem] leading-relaxed text-ink">
-              No grade 1. No more than two 2s, and no more than three grades of 3 or below. HL ≥ 12 and
-              SL ≥ 9. An E in the EE or TOK fails the diploma.
-            </p>
-            <a href={withBase('/tools#calculator')} class="mono mt-4 inline-flex text-[0.7rem] text-aqua underline underline-offset-2">
-              Try the full calculator →
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- What the IB actually is -->
-  <section id="what-is-ib" class="wrap pt-16 sm:pt-24">
-    <p class="eyebrow">01 / The IB in plain English</p>
-
-    <div class="mt-4 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-      <div>
-        <h2 class="section-title max-w-2xl text-[2.1rem] sm:text-[2.8rem]">What is the IB, actually?</h2>
-
-        <div class="mt-6 max-w-2xl space-y-4 text-[0.98rem] leading-relaxed text-muted">
-          <p>
-            The International Baccalaureate Diploma Programme is a two-year course, usually for students
-            aged 16 to 19. Instead of narrowing down to one lane, you study six subjects across
-            different areas: a language, a second language, something from the humanities or sciences,
-            maths, and one more of your choice.
-          </p>
-          <p>
-            Two or three of those subjects are Higher Level (roughly 240 teaching hours each) and the
-            rest are Standard Level (roughly 150). Alongside them sit the three parts of the core:
-            Theory of Knowledge, a 4,000-word Extended Essay, and CAS. Every subject is graded 1 to 7,
-            and TOK plus the EE can add up to three more points. That makes 45 the highest possible
-            score, and 24 the usual pass mark.
-          </p>
-        </div>
-
-        <h3 class="mt-9 font-[var(--font-display)] text-xl font-bold text-ink">Who it's for</h3>
-        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
-          {
-            [
-              'Students who want to keep several subjects open instead of picking one lane at 16.',
-              'People who are willing to write — TOK, the EE and lab reports are a big part of it.',
-              'Anyone applying to universities outside their home country, where the diploma is widely understood.',
-              'Students who like being tested on how they think, not just what they can memorise.',
-            ].map((item) => (
-              <li class="flex gap-3 text-[0.9rem] leading-relaxed text-ink">
-                <span class="mt-0.5 text-cyan" aria-hidden="true">✓</span>
-                <span>{item}</span>
-              </li>
-            ))
-          }
-        </ul>
-
-        <p class="mt-6 max-w-2xl text-[0.9rem] leading-relaxed text-muted">
-          It is a poorer fit if you already want to spend all your time on one narrow specialism, or if
-          open-ended writing and independent research sound like your least favourite things. Honest
-          warning: quite a lot of the diploma is exactly that.
-        </p>
-      </div>
-
-      <div class="card p-6 sm:p-7">
-        <p class="eyebrow">The shape of it</p>
-        <div class="mono mt-5 grid grid-cols-2 gap-2.5 text-[0.72rem] text-ink">
-          {
-            [
-              'Language & literature',
-              'Language acquisition',
-              'Individuals & societies',
-              'Sciences',
-              'Mathematics',
-              'One more subject',
-            ].map((group) => (
-              <span class="rounded-lg border border-line bg-ink/[0.025] px-3 py-2.5">{group}</span>
-            ))
-          }
-        </div>
-
-        <div class="mt-6 border-t border-line pt-5">
-          <p class="mono text-[0.66rem] uppercase tracking-[0.16em] text-violet">+ The core</p>
-          <div class="mt-3 space-y-3">
-            {
-              [
-                ['TOK', 'How we know what we claim to know'],
-                ['EE', '4,000 words on a question you choose'],
-                ['CAS', 'Creativity, activity, service'],
-              ].map(([label, detail]) => (
-                <div class="flex items-start gap-3">
-                  <span class="mono w-8 shrink-0 text-[0.72rem] text-cyan">{label}</span>
-                  <span class="text-[0.84rem] leading-snug text-ink">{detail}</span>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-
-        <p class="mono mt-6 border-t border-line pt-5 text-[0.7rem] leading-relaxed text-muted">
-          6 subjects × 7 + 3 core = 45 max · 24 to pass, with a few extra conditions.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured guides + filters -->
-  <section id="guides" class="wrap pt-16 sm:pt-24">
-    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="eyebrow">02 / Featured guides</p>
-        <h2 class="section-title mt-4 max-w-2xl text-[2.1rem] sm:text-[2.8rem]">
-          Start with the bits nobody warns you about.
-        </h2>
-      </div>
-      <a href={withBase('/blog')} class="shrink-0 text-sm text-muted transition hover:text-cyan">
-        All guides <span aria-hidden="true">→</span>
-      </a>
-    </div>
-
-    <div class="mt-9 flex flex-wrap gap-2" role="group" aria-label="Filter guides by topic">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true">All guides</button>
-      {CATEGORIES.map((category) => (
-        <button type="button" class="chip" data-filter={category} aria-pressed="false">{category}</button>
-      ))}
-    </div>
-
-    <div id="guide-grid" class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post, i) => <PostCard post={post} index={i + 1} />)}
-    </div>
-    <p id="filter-empty" class="card mt-7 p-8 text-center text-sm text-muted" hidden>
-      No guides under this tag yet. Check back soon — or open the tools page for free resources.
+  <section class="wrap pt-16 pb-4 sm:pt-24">
+    <h1 class="section-title max-w-3xl text-[2.4rem] sm:text-[3.2rem]">IB Diploma guides and tools</h1>
+    <p class="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-muted">
+      The International Baccalaureate Diploma Programme is a two-year course. You study six subjects across
+      different areas, and alongside them you do Theory of Knowledge, a 4,000-word Extended Essay, and CAS.
+      Every subject is graded 1 to 7, and TOK plus the EE can add up to three points. 45 is the highest total;
+      24 is the usual pass mark, with a few extra conditions. This site is student-made, checked against
+      official IB documents, free, and has no tracking.
     </p>
-  </section>
 
-  <!-- Subject guides -->
-  <section class="wrap mt-24">
-    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="eyebrow">03 / Subjects</p>
-        <h2 class="section-title mt-4 max-w-2xl text-[2.1rem] sm:text-[2.8rem]">Going deeper into a course?</h2>
-      </div>
-      <a href={withBase('/subjects')} class="shrink-0 text-sm text-muted transition hover:text-aqua">
-        All subjects <span aria-hidden="true">→</span>
-      </a>
+    <div class="mt-8">
+      <a href={withBase('/tools#calculator')} class="btn btn-primary">Points calculator</a>
+      <a href={withBase('/subjects')} class="btn btn-ghost ml-3">Subject guides</a>
     </div>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {subjects.slice(0, 6).map((subject) => (
-        <a href={withBase(`/subjects/${subject.id}`)} class="card card-hover block p-5">
-          <span class="pill !text-[0.58rem]">{subject.data.levels}</span>
-          <h3 class="mt-3 font-[var(--font-display)] font-bold text-ink">{subject.data.title}</h3>
-          <p class="mono mt-3 text-[0.68rem] text-muted">{subject.data.syllabusVersion} →</p>
-        </a>
-      ))}
-    </div>
-  </section>
+    <!-- Points calculator preview -->
+    <div class="mt-12 max-w-2xl">
+      <h2 class="section-title text-xl">Points calculator</h2>
+      <p class="mt-3 text-[0.92rem] leading-relaxed text-muted">
+        A working diploma calculator with all conditions checked, a target-score mode, and a printable
+        breakdown. Full version on <a class="text-rosewood underline" href={withBase('/tools#calculator')}>the tools page</a>.
+      </p>
 
-  <!-- Tools teaser -->
-  <section class="wrap mt-28">
-    <div class="card grid gap-10 p-7 sm:p-10 md:grid-cols-2 md:items-center">
-      <div>
-        <p class="eyebrow">04 / Tools</p>
-        <h2 class="section-title mt-4 text-[2rem] sm:text-[2.5rem]">Numbers and resources, in one place.</h2>
-        <p class="mt-5 leading-relaxed text-muted">
-          Plug your predicted grades into the points calculator and see every diploma condition at
-          once — including the HL/SL minimums people forget. Then raid the free resource directory for
-          past papers, citation tools, and spaced-repetition apps.
+      <div class="card mt-5 p-5">
+        <p class="mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">Example result</p>
+        <div class="mt-3 flex items-end gap-2">
+          <span class="font-[var(--font-display)] text-5xl font-bold leading-none" data-hero-total>{heroTotal}</span>
+          <span class="mono mb-1 text-sm text-muted">/ {heroMax}</span>
+        </div>
+        <p class="mono mt-3 text-[0.72rem] text-muted" data-hero-delta>
+          {heroTotal - heroPassMark} points above the {heroPassMark}-point line
         </p>
-        <a href={withBase('/tools')} class="btn btn-primary mt-7">
-          Open IB Tools <span aria-hidden="true">→</span>
-        </a>
-      </div>
 
-      <ul class="space-y-3">
-        {
-          [
-            ['01', 'Points calculator', 'Six subjects, EE + TOK matrix, and every diploma condition.'],
-            ['02', 'Past-paper strategy', 'What to do with a paper after you have finished it.'],
-            ['03', 'Free resource directory', 'Hand-picked tools that cost nothing and work well.'],
-          ].map(([num, title_, desc]) => (
-            <li class="card flex gap-4 p-4">
-              <span class="mono pt-0.5 text-[0.7rem] text-violet">{num}</span>
-              <div>
-                <p class="font-[var(--font-display)] font-semibold text-ink">{title_}</p>
-                <p class="mt-1 text-[0.85rem] leading-relaxed text-muted">{desc}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
+        <div class="mono mt-5 space-y-2 border-t border-line pt-4 text-[0.78rem]">
+          <div class="flex justify-between"><span class="text-muted">6 subjects</span><span data-hero-subjects>{heroSubjectPoints} pts</span></div>
+          <div class="flex justify-between"><span class="text-muted">EE + TOK ({heroExample.ee} / {heroExample.tok})</span><span data-hero-core>+{heroCorePoints} pts</span></div>
+          <div class="flex justify-between"><span class="text-muted">CAS</span><span>{heroExample.cas ? 'complete' : 'not done'}</span></div>
+        </div>
+
+        <p class="mt-5 text-[0.78rem] leading-relaxed text-muted">
+          Conditions, in plain language: no grade 1; no more than two 2s; no more than three grades of 3 or
+          below; HL at least 12; SL at least 9 (at least 5 with two SL subjects); an E in the EE or TOK fails;
+          CAS completed.
+        </p>
+      </div>
     </div>
+  </section>
+
+  <!-- Latest guides -->
+  <section class="wrap mt-20">
+    <h2 class="section-title text-2xl">Latest guides</h2>
+    <ul class="mt-6 max-w-3xl border-t border-line">
+      {latest.map((post) => (
+        <li class="border-b border-line py-5">
+          <a href={withBase(`/posts/${post.id}`)} class="group block">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="font-[var(--font-display)] text-[1.1rem] font-semibold text-ink group-hover:underline">{post.data.title}</span>
+              <span class="mono text-[0.72rem] text-muted">{formatDate(post.data.pubDate)} · {post.data.readTime}</span>
+            </div>
+            <p class="mt-1.5 max-w-2xl text-[0.9rem] leading-relaxed text-muted">{post.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6"><a class="text-rosewood underline" href={withBase('/blog')}>All guides</a></p>
+  </section>
+
+  <!-- Subjects -->
+  <section class="wrap mt-20">
+    <h2 class="section-title text-2xl">Subject guides</h2>
+    <p class="mt-3 max-w-2xl text-[0.92rem] leading-relaxed text-muted">
+      One page per course: what it covers, how it is assessed, workload, revision, and the internal
+      assessment, with a matching IA guide. <a class="text-rosewood underline" href={withBase('/subjects')}>See all subjects</a>.
+    </p>
+    <ul class="mt-4 max-w-3xl border-t border-line text-[0.9rem]">
+      {subjectsList.map((s) => (
+        <li class="border-b border-line py-2">
+          <a class="text-rosewood underline" href={withBase(`/subjects/${s.id}`)}>{s.data.title}</a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <!-- About -->
-  <section id="about" class="wrap mt-28">
-    <p class="eyebrow">05 / How this works</p>
-    <h2 class="section-title mt-4 max-w-2xl text-[2rem] sm:text-[2.5rem]">Small on purpose.</h2>
-    <div class="mt-9 grid gap-5 sm:grid-cols-3">
-      {
-        [
-          ['Plain language', 'No "unlock your potential." Just what to do on Monday morning.'],
-          ['Easy to extend', 'Every guide is a Markdown file in posts/. Add one, push, and it is live.'],
-          ['No tracking, no paywall', 'Static site, free resources, nothing hiding behind a signup form.'],
-        ].map(([title_, desc]) => (
-          <div class="border-t border-line pt-5">
-            <h3 class="font-[var(--font-display)] font-semibold text-ink">{title_}</h3>
-            <p class="mt-2 text-[0.9rem] leading-relaxed text-muted">{desc}</p>
-          </div>
-        ))
-      }
-    </div>
-    <p class="mt-8 text-[0.9rem] text-muted">
-      Built by five students who wanted better support for the DP.
-      <a href={withBase('/about')} class="text-cyan underline underline-offset-2 hover:text-aqua">Meet the team →</a>
+  <section class="wrap mt-20 max-w-2xl border-t border-line pt-10">
+    <h2 class="section-title text-xl">About this site</h2>
+    <p class="mt-3 text-[0.92rem] leading-relaxed text-muted">
+      Built by {CREATOR_COUNT} students. Plain explanations, no hype, nothing hiding behind a signup form.
+      Every guide states which syllabus version it covers and when it was last checked.
+      <a class="text-rosewood underline" href={withBase('/about')}>More on who made this</a>.
     </p>
   </section>
 </BaseLayout>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-post-card]');
-  const empty = document.querySelector<HTMLElement>('#filter-empty');
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const filter = button.dataset.filter ?? 'all';
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-
-      let visible = 0;
-      cards.forEach((card) => {
-        const tags = (card.dataset.tags ?? '').split('|');
-        const show = filter === 'all' || tags.includes(filter);
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
-      if (empty) empty.hidden = visible !== 0;
-    });
-  });
-</script>
-
-<script>
-  import { evaluateDiploma, MAX_POINTS, PASS_MARK } from '../utils/ibPoints.js';
-
-  const miniGrades = Array.from(document.querySelectorAll<HTMLSelectElement>('[data-mini-grade]'));
-  const miniEE = document.querySelector<HTMLSelectElement>('#mini-ee');
-  const miniTok = document.querySelector<HTMLSelectElement>('#mini-tok');
-  const miniCas = document.querySelector<HTMLInputElement>('#mini-cas');
-  const totalEl = document.querySelector<HTMLElement>('[data-hero-total]');
-  const barEl = document.querySelector<HTMLElement>('[data-hero-bar]');
-  const deltaEl = document.querySelector<HTMLElement>('[data-hero-delta]');
-  const subjectsEl = document.querySelector<HTMLElement>('[data-hero-subjects]');
-  const coreEl = document.querySelector<HTMLElement>('[data-hero-core]');
-
-  function updateMini() {
-    if (!miniEE || !miniTok || !miniCas) return;
-    const raw = evaluateDiploma({
-      subjects: miniGrades.map((select, i) => ({
-        grade: select.value === 'N' ? 'N' : Number(select.value) || 0,
-        level: i < 3 ? 'HL' : 'SL',
-      })),
-      ee: miniEE.value,
-      tok: miniTok.value,
-      cas: miniCas.checked,
-    });
-
-    if (totalEl) totalEl.textContent = String(raw.total);
-    if (subjectsEl) subjectsEl.textContent = `${raw.subjectPoints} pts`;
-    if (coreEl) coreEl.textContent = `+${raw.corePoints} pts`;
-    if (barEl) barEl.style.width = `${Math.min(100, (raw.total / MAX_POINTS) * 100)}%`;
-    if (deltaEl) {
-      const diff = raw.total - PASS_MARK;
-      deltaEl.textContent = diff >= 0
-        ? `● ${diff} points above the ${PASS_MARK}-point line`
-        : `● ${Math.abs(diff)} points below the ${PASS_MARK}-point line`;
-      deltaEl.className = diff >= 0 ? 'mono mt-2 text-[0.68rem] text-lime' : 'mono mt-2 text-[0.68rem] text-rose';
-    }
-  }
-
-  [...miniGrades, miniEE, miniTok].filter(Boolean).forEach((el) =>
-    el?.addEventListener('change', updateMini),
-  );
-  miniCas?.addEventListener('change', updateMini);
-  updateMini();
-</script>

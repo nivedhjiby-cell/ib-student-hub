@@ -15,7 +15,7 @@ officialLinks:
 order: 1
 ---
 
-## What the IA actually is
+## What the IA is
 
 The mathematical exploration is a piece of work you choose and carry out yourself. Instead of answering a question the teacher sets, you pick a problem or an idea, explore it using maths, and write up what you did and what you found. It is internally assessed by your teacher and externally moderated by the IB.
 
@@ -29,18 +29,18 @@ Check your current IB subject guide for the expected length, format and any requ
 
 In general terms, an exploration states the problem or aim, the mathematical background, the work you carried out, the results, an interpretation, and references. The updated criteria below give a good clue about what to include.
 
-## Assessment criteria in plain English
+## Assessment criteria in plain language
 
 For the updated course (first assessment 2029), the four criteria are:
 
-- **A — Problem specification (4 marks).** Have you stated a clear, focused aim and explained why it is worth exploring? Is the scope sensible?
-- **B — Abstraction (6 marks).** Have you translated the real situation into mathematics? This is about choosing variables, making assumptions and building a model or structure that captures the problem.
-- **C — Computation (4 marks).** Is your mathematical work correct and well organised? Do your calculations actually follow from the model you set up?
-- **D — Interpretation (6 marks).** What do your results mean? Do you connect them back to the original question, comment on limitations, and judge how far the answer can be trusted?
+- **A, Problem specification (4 marks).** Have you stated a clear, focused aim and explained why it is worth exploring? Is the scope sensible?
+- **B, Abstraction (6 marks).** Have you translated the real situation into mathematics? This is about choosing variables, making assumptions and building a model or structure that captures the problem.
+- **C, Computation (4 marks).** Is your mathematical work correct and well organised? Do your calculations follow from the model you set up?
+- **D, Interpretation (6 marks).** What do your results mean? Do you connect them back to the original question, comment on limitations, and judge how far the answer can be trusted?
 
 These numbers and names apply to the updated course only. Earlier versions differ, so if you are on the current course (last assessment 2028), use your own subject guide instead.
 
-The big picture: a large share of marks rewards the thinking around the answer — setting up, interpreting and being honest about limits.
+The big picture: a large share of marks rewards the thinking around the answer, setting up, interpreting and being honest about limits.
 
 ## How marks are lost
 
@@ -95,7 +95,7 @@ These are invented examples, not topics from IB materials. Ask your teacher whet
 - [ ] Assumptions and variables are stated and justified.
 - [ ] The maths is within your understanding and the working is correct.
 - [ ] Results are interpreted and linked back to the original question.
-- [ ] Limitations are discussed honestly.
+- [ ] Limitations are discussed.
 - [ ] Sources, data and any external results are credited.
 - [ ] Format, length and criteria match your current IB subject guide and cohort version.
 - [ ] You have had feedback and changed the draft in response.
@@ -103,7 +103,7 @@ These are invented examples, not topics from IB materials. Ask your teacher whet
 
 ## Academic honesty and referencing
 
-This is student advice, not official IB rules — for the real rules, read your current IB subject guide and your school's policy.
+This is student advice, not official IB rules, for the real rules, read your current IB subject guide and your school's policy.
 
 - Credit any data, theorem, result or phrase that is not your own.
 - If you collect your own data, say how you did it.

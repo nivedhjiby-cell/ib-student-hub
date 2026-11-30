@@ -1,6 +1,6 @@
 ---
 title: "Biology"
-description: "A plain-English guide to IB Biology: what it covers, how SL and HL differ, and how the internal assessment fits in."
+description: "A plain language guide to IB Biology: what it covers, how SL and HL differ, and how the internal assessment fits in."
 slug: "biology"
 group: "Sciences"
 levels: "SL & HL"
@@ -27,9 +27,9 @@ IB Biology is organised around four themes: unity and diversity, form and functi
 
 This page describes the course with first assessment in 2025. It was published in February 2023 and first teaching started in August/September 2023. If you began the Diploma in a later year, check your current IB subject guide, because topic lists can be updated.
 
-## HL vs SL: what actually differs
+## HL vs SL: what differs
 
-SL and HL share a common core, so you will often be in the same lessons. HL goes further: there is more content, and some of it is harder. HL Biology includes extra topics such as viruses, cladistics, gene editing, gene expression, water potential, and muscle and motility. Treat that as examples rather than a full checklist — check your current IB subject guide for the exact topics on your course.
+SL and HL share a common core, so you will often be in the same lessons. HL goes further: there is more content, and some of it is harder. HL Biology includes extra topics such as viruses, cladistics, gene editing, gene expression, water potential, and muscle and motility. Treat that as examples rather than a full checklist, check your current IB subject guide for the exact topics on your course.
 
 The time commitment differs too. SL is taught over about 150 hours and HL over about 240 hours. That extra time is real: it is extra material to learn, not just extra revision.
 

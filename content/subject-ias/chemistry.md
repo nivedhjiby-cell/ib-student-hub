@@ -13,7 +13,7 @@ officialLinks:
 order: 2
 ---
 
-## What the IA actually is
+## What the IA is
 
 The internal assessment (IA) is a scientific investigation you design and run yourself. It counts for 20% of your final Chemistry grade. Unlike a routine school practical, you are not handed the question or the method: you formulate the research question, choose what to measure and collect, and then write up what you found.
 
@@ -29,12 +29,12 @@ The research question is yours. It does not have to be a brand-new discovery; it
 
 Tables, graphs, equations and calculations belong in the report. They are how you show your reasoning, not extras added at the end.
 
-## Assessment criteria in plain English
+## Assessment criteria in plain language
 
 The IA is marked on inquiry skills in three broad areas. This is my paraphrase; use the current subject guide for exact wording.
 
-- **Exploring and designing.** Is the question clear and answerable? Have you explained why it matters, identified variables and planned a method that could actually answer it? Safety and practical constraints belong here.
-- **Collecting and processing data.** Did you gather enough appropriate data, record it honestly and process it sensibly? Repeats, uncertainties, units, tables and graphs all matter.
+- **Exploring and designing.** Is the question clear and answerable? Have you explained why it matters, identified variables and planned a method that could answer it? Safety and practical constraints belong here.
+- **Collecting and processing data.** Did you gather enough appropriate data, record it and process it sensibly? Repeats, uncertainties, units, tables and graphs all matter.
 - **Concluding and evaluating.** Do your conclusions follow from your data? Do you understand random error (scatter that repeats can reduce) and systematic error (a bias pushing results one way)? Can you judge reliability and validity and suggest improvements you could realistically make?
 
 A perfect experiment is not the goal. Understanding the limits of your own experiment is.
@@ -58,7 +58,7 @@ A perfect experiment is not the goal. Understanding the limits of your own exper
 5. **Do a pilot run.** It will usually show you the flaw you missed on paper.
 6. **Collect data carefully.** Record raw values at the time, including anything that went wrong.
 7. **Process and display.** Calculate, tabulate and graph, while keeping the raw data.
-8. **Evaluate honestly.** Decide what the data supports and where the method let you down.
+8. **Evaluate.** Decide what the data supports and where the method let you down.
 9. **Draft, get feedback, revise.** What feedback is allowed is school-dependent, so ask your teacher.
 
 ## Realistic timeline

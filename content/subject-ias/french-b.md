@@ -13,34 +13,34 @@ officialLinks:
 order: 2
 ---
 
-## What the internal assessment actually is
+## What the internal assessment is
 
-The French B internal assessment is an **individual oral** — a spoken assessment with your teacher, conducted in French. It is not a written report or an essay. You speak, your teacher responds, and you answer.
+The French B internal assessment is an **individual oral**, a spoken assessment with your teacher, conducted in French. It is not a written report or an essay. You speak, your teacher responds, and you answer.
 
 Your teacher marks the oral and the IB externally moderates the marking, meaning a sample is reviewed outside your school to keep standards consistent.
 
 What you speak about depends on your level:
 
-- **At SL**, the oral is based on a **visual stimulus linked to a prescribed theme** — for example, a photograph connected to one of the course themes.
+- **At SL**, the oral is based on a **visual stimulus linked to a prescribed theme**, for example, a photograph connected to one of the course themes.
 - **At HL**, it is based on an **extract from one of the literary works you have studied** in the target language.
 
-Both versions then include a **follow-up discussion** and a **general conversation** — a wider chat around the theme or related ideas. A memorised description will not carry you through the whole assessment. Timing, how the stimulus is presented and the weighting are in your guide. Ask your teacher / check your current IB subject guide, since the updated course may differ from the older one.
+Both versions then include a **follow-up discussion** and a **general conversation**, a wider chat around the theme or related ideas. A memorised description will not carry you through the whole assessment. Timing, how the stimulus is presented and the weighting are in your guide. Ask your teacher / check your current IB subject guide, since the updated course may differ from the older one.
 
 ## Format and limits
 
 Think of three connected parts: your prepared description or analysis, the follow-up discussion, and the general conversation. At SL you describe and interpret a visual stimulus; at HL you analyse a short passage from a set work. In both cases the teacher then asks questions that take you past the prepared part.
 
-Since this is spoken French, the practical limits matter: speak for a sustained stretch without stopping every few words; understand the teacher's questions and answer *those*; and keep going after a small mistake. Preparation time and notes allowed are school- and version-dependent — confirm them with your teacher.
+Since this is spoken French, the practical limits matter: speak for a sustained stretch without stopping every few words; understand the teacher's questions and answer *those*; and keep going after a small mistake. Preparation time and notes allowed are school- and version-dependent, confirm them with your teacher.
 
-## Assessment criteria in plain English
+## Assessment criteria in plain language
 
 The official criteria and weightings are in your guide. In ordinary terms, the teacher listens for:
 
-1. **Vocabulary** — enough words for the topic, used accurately.
-2. **Grammar and control** — mostly correct sentences, without the same basic error repeated.
-3. **Fluency and coherence** — keeping going and connecting ideas, not listing them.
-4. **Pronunciation and intonation** — being understood easily.
-5. **Comprehension and response** — actually answering the follow-up and general conversation questions.
+1. **Vocabulary**, enough words for the topic, used accurately.
+2. **Grammar and control**, mostly correct sentences, without the same basic error repeated.
+3. **Fluency and coherence**, keeping going and connecting ideas, not listing them.
+4. **Pronunciation and intonation**, being understood easily.
+5. **Comprehension and response**, answering the follow-up and general conversation questions.
 
 A short, accurate sentence said with confidence is better than a long one that breaks apart. Communication matters as well as correctness.
 
@@ -48,12 +48,12 @@ A short, accurate sentence said with confidence is better than a long one that b
 
 Common problems:
 
-- **A memorised monologue** — smooth until a question arrives that was not in the script.
-- **Describing instead of analysing** — listing what is in the image, without saying what it suggests.
-- **Playing it too safe** — repeating familiar words and never reaching for a fuller answer.
-- **Not listening** — answering the question you hoped for instead of the one asked.
-- **Long silences** — a brief pause is fine; a long one loses the conversation.
-- **At HL, vague literary talk** — calling a passage "beautiful" without pointing to a word that supports you.
+- **A memorised monologue**, smooth until a question arrives that was not in the script.
+- **Describing instead of analysing**, listing what is in the image, without saying what it suggests.
+- **Playing it too safe**, repeating familiar words and never reaching for a fuller answer.
+- **Not listening**, answering the question you hoped for instead of the one asked.
+- **Long silences**, a brief pause is fine; a long one loses the conversation.
+- **At HL, vague literary talk**, calling a passage "beautiful" without pointing to a word that supports you.
 
 All of these improve with practice that includes another person, not with more silent revision.
 
@@ -91,6 +91,6 @@ All of these improve with practice that includes another person, not with more s
 
 ## Academic honesty and referencing
 
-This is student advice, not official rules. Your oral should be your own French. If you take an idea from a classmate, a book or a website, acknowledge it simply in the conversation — a short "on m'a dit que..." is enough.
+This is student advice, not official rules. Your oral should be your own French. If you take an idea from a classmate, a book or a website, acknowledge it simply in the conversation, a short "on m'a dit que..." is enough.
 
 For HL, use only extracts from works you have really studied, and do not claim a passage means something you have not checked in the text. Inventing a quotation or presenting someone else's analysis as your own is a serious problem. If you are unsure whether to credit something, include it. Ask before the oral if in doubt.
