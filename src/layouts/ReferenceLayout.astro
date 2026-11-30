@@ -50,20 +50,20 @@ const {
     <div class="article mt-10 max-w-[46rem]">
       <div class="tldr !mt-0">
         <p class="eyebrow !text-jade">Last checked: {formatDate(lastChecked)}. Always confirm with your teacher and the current IB subject guide.</p>
-        <p class="mt-2 text-[0.92rem] leading-relaxed text-[#e0f5ef]">
+        <p class="mt-2 text-[0.92rem] leading-relaxed text-ink">
           Syllabus versions change. This page is a student-made explanation, not an IB document and not official rules.
         </p>
       </div>
       <slot />
     </div>
 
-    <aside class="mt-14 grid gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-2">
+    <aside class="mt-14 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
       <div>
         <p class="eyebrow mb-4">Official resources</p>
         <ul class="space-y-2.5 text-sm">
           {officialLinks.map((link) => (
             <li>
-              <a class="text-aqua hover:underline" href={link.url} target="_blank" rel="noopener noreferrer">
+              <a class="text-aqua underline underline-offset-2" href={link.url} target="_blank" rel="noopener noreferrer">
                 {link.label} ↗
               </a>
             </li>

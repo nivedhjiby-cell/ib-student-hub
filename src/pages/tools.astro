@@ -174,7 +174,7 @@ const resources = [
           ))}
         </div>
 
-        <div class="mt-7 grid gap-4 border-t border-white/[0.08] pt-6 sm:grid-cols-3">
+        <div class="mt-7 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
           <label class="block">
             <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">EE grade</span>
             <select id="ee-grade" class="field">
@@ -189,7 +189,7 @@ const resources = [
           </label>
           <div>
             <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">CAS</span>
-            <label class="flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.025] px-3 py-2.5 text-[0.85rem] text-[#d2e9e6]">
+            <label class="flex items-center gap-2.5 rounded-lg border border-line bg-ink/[0.025] px-3 py-2.5 text-[0.85rem] text-ink">
               <input id="cas-done" type="checkbox" checked />
               Requirements met
             </label>
@@ -209,7 +209,7 @@ const resources = [
           <span id="total" class="font-[var(--font-display)] text-[4.5rem] font-bold leading-none tracking-tight">33</span>
           <span class="mono mb-2 text-sm text-muted">/ 45</span>
         </div>
-        <div class="mt-5 h-2 w-full overflow-hidden rounded-full bg-white/[0.07]">
+        <div class="mt-5 h-2 w-full overflow-hidden rounded-full bg-ink/[0.07]">
           <div id="bar" class="h-full w-0 rounded-full transition-all duration-300"></div>
         </div>
         <p id="breakdown" class="mono mt-3 text-[0.72rem] text-muted">Subjects 31 + Core 2 = 33</p>
@@ -219,7 +219,7 @@ const resources = [
         <p class="eyebrow mt-8">Diploma conditions</p>
         <ul id="checks" class="mt-4 space-y-2"></ul>
 
-        <details id="target-mode" class="mt-7 border-t border-white/[0.08] pt-5">
+        <details id="target-mode" class="mt-7 border-t border-line pt-5">
           <summary class="cursor-pointer text-sm font-semibold text-ink">Target score mode ▾</summary>
           <p class="mt-3 text-[0.8rem] leading-relaxed text-muted">
             Enter a target total and see one possible route using your predicted grades. Student advice, not an IB rule — this is a planning aid, not a prediction.
@@ -228,10 +228,10 @@ const resources = [
             <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">Target total (0–{MAX_POINTS})</span>
             <input id="target-input" type="number" min="0" max={MAX_POINTS} value="36" class="field" />
           </label>
-          <div id="target-result" class="mono mt-4 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-[0.78rem] leading-relaxed text-[#d2e9e6]" aria-live="polite"></div>
+          <div id="target-result" class="mono mt-4 rounded-lg border border-line bg-ink/[0.03] p-4 text-[0.78rem] leading-relaxed text-ink" aria-live="polite"></div>
         </details>
 
-        <p class="mt-7 border-t border-white/[0.08] pt-5 text-[0.76rem] leading-relaxed text-muted">
+        <p class="mt-7 border-t border-line pt-5 text-[0.76rem] leading-relaxed text-muted">
           Estimates only. Your school confirms CAS, and the IB also requires no academic-misconduct penalty. Official results come from the IB.
         </p>
       </div>
@@ -239,7 +239,7 @@ const resources = [
 
     <p class="mono mt-5 text-[0.7rem] text-muted">
       Last verified against IB rules: 30 November 2026 ·
-      <a class="text-aqua hover:underline" href="https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/" target="_blank" rel="noopener noreferrer">IB passing criteria ↗</a>
+      <a class="text-aqua underline underline-offset-2" href="https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/" target="_blank" rel="noopener noreferrer">IB passing criteria ↗</a>
     </p>
   </section>
 
@@ -253,17 +253,17 @@ const resources = [
           Find your EE grade in the left column and your TOK grade along the top. Click a cell to load it into the calculator.
         </p>
       </div>
-      <div class="overflow-x-auto border-t border-white/[0.07]">
+      <div class="overflow-x-auto border-t border-line">
         <table class="mono w-full min-w-[520px] text-center text-[0.82rem]">
           <thead>
-            <tr class="border-b border-white/[0.07] text-muted">
+            <tr class="border-b border-line text-muted">
               <th class="px-5 py-3 text-left font-normal">EE ↓ / TOK →</th>
               {coreGrades.map((g) => <th class="px-4 py-3 font-normal">{g}</th>)}
             </tr>
           </thead>
           <tbody>
             {coreGrades.map((ee) => (
-              <tr class="border-b border-white/[0.05] last:border-0">
+              <tr class="border-b border-line last:border-0">
                 <th class="px-5 py-2.5 text-left font-normal text-violet">{ee}</th>
                 {coreGrades.map((tok) => {
                   const value = matrix[ee][tok];
@@ -278,7 +278,7 @@ const resources = [
                           'w-11 rounded-md border px-2 py-1.5 transition',
                           value === null
                             ? 'border-rose/25 bg-rose/[0.06] text-rose/80 hover:border-rose/60'
-                            : 'border-white/10 bg-white/[0.03] text-ink hover:border-cyan/60 hover:bg-cyan/10',
+                            : 'border-line bg-ink/[0.03] text-ink hover:border-cyan/60 hover:bg-cyan/10',
                         ]}
                         aria-label={`EE ${ee}, TOK ${tok}: ${value === null ? 'failing condition' : `${value} points`}`}
                       >
@@ -292,7 +292,7 @@ const resources = [
           </tbody>
         </table>
       </div>
-      <p class="mono border-t border-white/[0.07] px-6 py-4 text-[0.72rem] text-muted sm:px-8">
+      <p class="mono border-t border-line px-6 py-4 text-[0.72rem] text-muted sm:px-8">
         ✕ = an E in either component is a failing condition, regardless of total points.
       </p>
     </div>
@@ -336,7 +336,7 @@ const resources = [
             </a>
           </h3>
           <p class="mt-2 flex-1 text-[0.88rem] leading-relaxed text-muted">{resource.blurb}</p>
-          <p class="mt-4 border-t border-white/[0.07] pt-4 text-[0.8rem] leading-relaxed text-[#aacccb]">
+          <p class="mt-4 border-t border-line pt-4 text-[0.8rem] leading-relaxed text-muted">
             <span class="mono text-[0.65rem] uppercase tracking-wider text-violet">Use it like this</span><br />
             {resource.tip}
           </p>
@@ -422,8 +422,8 @@ const resources = [
     breakdownEl.textContent = `Subjects ${r.subjectPoints} + Core ${r.corePoints} = ${r.total}`;
     barEl.style.width = `${Math.min(100, (r.total / MAX_POINTS) * 100)}%`;
     barEl.style.background = r.passed
-      ? 'linear-gradient(90deg, #3edcb4, #5ce1e6)'
-      : '#ffc4dc';
+      ? 'linear-gradient(90deg, var(--color-rosewood), var(--color-navy))'
+      : 'var(--color-rosewood)';
 
     const failed = r.checks.filter((c) => !c.ok);
     verdictEl.textContent = r.passed
@@ -439,7 +439,7 @@ const resources = [
       .map((c) => {
         const color = c.ok ? 'text-lime' : 'text-rose';
         const box = c.ok ? 'border-lime/20 bg-lime/[0.04]' : 'border-rose/20 bg-rose/[0.04]';
-        const text = c.ok ? 'text-[#d2e9e6]' : 'text-rose/90';
+        const text = c.ok ? 'text-ink' : 'text-rose/90';
         return `<li class="rounded-lg border px-3 py-2.5 ${box}">
           <div class="flex items-center gap-3">
             <span class="${color} text-sm" aria-hidden="true">${c.ok ? '✓' : '!'}</span>

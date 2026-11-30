@@ -42,7 +42,7 @@ const heroPassMark = PASS_MARK;
     <div class="wrap grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
         <p class="eyebrow flex items-center gap-3">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-aqua shadow-[0_0_12px_#5ce1e6]"></span>
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-rosewood shadow-[0_0_12px_#8b3a3a]"></span>
           The independent IB companion
         </p>
 
@@ -68,7 +68,7 @@ const heroPassMark = PASS_MARK;
           </a>
         </div>
 
-        <dl class="mono mt-11 flex flex-wrap gap-x-9 gap-y-4 border-t border-white/[0.08] pt-6 text-[0.74rem]">
+        <dl class="mono mt-11 flex flex-wrap gap-x-9 gap-y-4 border-t border-line pt-6 text-[0.74rem]">
           <div>
             <dt class="text-muted">SUBJECTS</dt>
             <dd class="mt-1 text-lg font-semibold text-ink">6</dd>
@@ -90,8 +90,8 @@ const heroPassMark = PASS_MARK;
 
       <!-- Decorative, but factually useful, score preview -->
       <div class="card relative overflow-hidden p-1.5">
-        <div class="hero-panel rounded-[0.85rem] bg-[#04151d] p-6">
-          <div class="flex items-center gap-2 border-b border-white/[0.07] pb-4">
+        <div class="hero-panel rounded-[0.85rem] bg-panel p-6">
+          <div class="flex items-center gap-2 border-b border-line pb-4">
             <span class="h-2 w-2 rounded-full bg-pink/70"></span>
             <span class="h-2 w-2 rounded-full bg-aqua/70"></span>
             <span class="h-2 w-2 rounded-full bg-jade/70"></span>
@@ -104,13 +104,13 @@ const heroPassMark = PASS_MARK;
               <span class="font-[var(--font-display)] text-[4.6rem] font-bold leading-none tracking-tight text-ink" data-hero-total>{heroTotal}</span>
               <span class="mono mb-2 text-sm text-muted">/ {heroMax}</span>
             </div>
-            <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
-              <div class="h-full rounded-full bg-gradient-to-r from-jade to-aqua" data-hero-bar style={`width:${(heroTotal / heroMax) * 100}%`}></div>
+            <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-ink/[0.07]">
+              <div class="h-full rounded-full bg-gradient-to-r from-rosewood to-navy" data-hero-bar style={`width:${(heroTotal / heroMax) * 100}%`}></div>
             </div>
             <p class="mono mt-2 text-[0.68rem] text-lime" data-hero-delta>● {heroTotal - heroPassMark} points above the {heroPassMark}-point line</p>
           </div>
 
-          <div class="mono mt-7 border-t border-white/[0.07] pt-5">
+          <div class="mono mt-7 border-t border-line pt-5">
             <p class="mb-2 text-[0.66rem] uppercase tracking-[0.14em] text-muted">Your six grades</p>
             <div class="grid grid-cols-3 gap-2">
               {heroExample.subjects.map((grade, i) => (
@@ -137,22 +137,22 @@ const heroPassMark = PASS_MARK;
                 </select>
               </label>
             </div>
-            <label class="mt-3 flex items-center gap-2.5 text-[0.78rem] text-[#bfdad8]">
+            <label class="mt-3 flex items-center gap-2.5 text-[0.78rem] text-ink">
               <input id="mini-cas" type="checkbox" checked /> CAS complete
             </label>
-            <div class="mt-4 flex justify-between border-t border-white/[0.07] pt-4 text-[0.78rem]">
+            <div class="mt-4 flex justify-between border-t border-line pt-4 text-[0.78rem]">
               <span class="text-muted">Subjects <span class="text-ink" data-hero-subjects>{heroSubjectPoints} pts</span></span>
               <span class="text-muted">Core <span class="text-violet" data-hero-core>+{heroCorePoints} pts</span></span>
             </div>
           </div>
 
-          <div class="mt-6 rounded-lg border border-white/[0.07] bg-white/[0.025] p-4">
+          <div class="mt-6 rounded-lg border border-line bg-ink/[0.025] p-4">
             <p class="mono text-[0.66rem] uppercase tracking-[0.14em] text-muted">Still matters</p>
-            <p class="mt-2 text-[0.82rem] leading-relaxed text-[#bfdad8]">
+            <p class="mt-2 text-[0.82rem] leading-relaxed text-ink">
               No grade 1. No more than two 2s, and no more than three grades of 3 or below. HL ≥ 12 and
               SL ≥ 9. An E in the EE or TOK fails the diploma.
             </p>
-            <a href={withBase('/tools#calculator')} class="mono mt-4 inline-flex text-[0.7rem] text-aqua hover:underline">
+            <a href={withBase('/tools#calculator')} class="mono mt-4 inline-flex text-[0.7rem] text-aqua underline underline-offset-2">
               Try the full calculator →
             </a>
           </div>
@@ -194,7 +194,7 @@ const heroPassMark = PASS_MARK;
               'Anyone applying to universities outside their home country, where the diploma is widely understood.',
               'Students who like being tested on how they think, not just what they can memorise.',
             ].map((item) => (
-              <li class="flex gap-3 text-[0.9rem] leading-relaxed text-[#bfdad8]">
+              <li class="flex gap-3 text-[0.9rem] leading-relaxed text-ink">
                 <span class="mt-0.5 text-cyan" aria-hidden="true">✓</span>
                 <span>{item}</span>
               </li>
@@ -211,7 +211,7 @@ const heroPassMark = PASS_MARK;
 
       <div class="card p-6 sm:p-7">
         <p class="eyebrow">The shape of it</p>
-        <div class="mono mt-5 grid grid-cols-2 gap-2.5 text-[0.72rem] text-[#d2e9e6]">
+        <div class="mono mt-5 grid grid-cols-2 gap-2.5 text-[0.72rem] text-ink">
           {
             [
               'Language & literature',
@@ -221,12 +221,12 @@ const heroPassMark = PASS_MARK;
               'Mathematics',
               'One more subject',
             ].map((group) => (
-              <span class="rounded-lg border border-white/[0.09] bg-white/[0.025] px-3 py-2.5">{group}</span>
+              <span class="rounded-lg border border-line bg-ink/[0.025] px-3 py-2.5">{group}</span>
             ))
           }
         </div>
 
-        <div class="mt-6 border-t border-white/[0.08] pt-5">
+        <div class="mt-6 border-t border-line pt-5">
           <p class="mono text-[0.66rem] uppercase tracking-[0.16em] text-violet">+ The core</p>
           <div class="mt-3 space-y-3">
             {
@@ -237,14 +237,14 @@ const heroPassMark = PASS_MARK;
               ].map(([label, detail]) => (
                 <div class="flex items-start gap-3">
                   <span class="mono w-8 shrink-0 text-[0.72rem] text-cyan">{label}</span>
-                  <span class="text-[0.84rem] leading-snug text-[#bfdad8]">{detail}</span>
+                  <span class="text-[0.84rem] leading-snug text-ink">{detail}</span>
                 </div>
               ))
             }
           </div>
         </div>
 
-        <p class="mono mt-6 border-t border-white/[0.08] pt-5 text-[0.7rem] leading-relaxed text-muted">
+        <p class="mono mt-6 border-t border-line pt-5 text-[0.7rem] leading-relaxed text-muted">
           6 subjects × 7 + 3 core = 45 max · 24 to pass, with a few extra conditions.
         </p>
       </div>
@@ -350,7 +350,7 @@ const heroPassMark = PASS_MARK;
           ['Easy to extend', 'Every guide is a Markdown file in posts/. Add one, push, and it is live.'],
           ['No tracking, no paywall', 'Static site, free resources, nothing hiding behind a signup form.'],
         ].map(([title_, desc]) => (
-          <div class="border-t border-white/[0.12] pt-5">
+          <div class="border-t border-line pt-5">
             <h3 class="font-[var(--font-display)] font-semibold text-ink">{title_}</h3>
             <p class="mt-2 text-[0.9rem] leading-relaxed text-muted">{desc}</p>
           </div>

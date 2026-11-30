@@ -62,8 +62,8 @@ const groups = [
 
     <div class="tldr mt-8 max-w-3xl">
       <p class="mono text-[0.85rem]" id="planner-progress">Loading your checklist…</p>
-      <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/[0.07]">
-        <div id="planner-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-jade to-aqua transition-all"></div>
+      <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-ink/[0.07]">
+        <div id="planner-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-rosewood to-navy transition-all"></div>
       </div>
     </div>
 
@@ -76,9 +76,9 @@ const groups = [
           </div>
           <ul class="mt-5 space-y-2">
             {group.tasks.map((task) => (
-              <li class="flex flex-wrap items-center gap-3 rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">
+              <li class="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-ink/[0.02] px-3 py-2.5">
                 <input type="checkbox" data-task-done={task.id} aria-label={`${task.label} complete`} />
-                <span class="min-w-0 flex-1 text-[0.85rem] text-[#d2e9e6]" data-task-label={task.id}>{task.label}</span>
+                <span class="min-w-0 flex-1 text-[0.85rem] text-ink" data-task-label={task.id}>{task.label}</span>
                 <label class="flex items-center gap-2">
                   <span class="sr-only">Date for {task.label}</span>
                   <input type="date" class="field !w-auto !py-1 !text-[0.75rem]" data-task-date={task.id} />
@@ -129,9 +129,9 @@ const groups = [
     const customs = Object.entries(state).filter(([id]) => id.startsWith('custom-'));
     customList.innerHTML = customs
       .map(([id, value]) => `
-        <li class="flex flex-wrap items-center gap-3 rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">
+        <li class="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-ink/[0.02] px-3 py-2.5">
           <input type="checkbox" data-custom-done="${id}" ${value.done ? 'checked' : ''} aria-label="Complete ${value.label ?? 'task'}" />
-          <span class="min-w-0 flex-1 text-[0.85rem] ${value.done ? 'text-muted line-through' : 'text-[#d2e9e6]'}">${value.label ?? 'Task'}</span>
+          <span class="min-w-0 flex-1 text-[0.85rem] ${value.done ? 'text-muted line-through' : 'text-ink'}">${value.label ?? 'Task'}</span>
           <input type="date" class="field !w-auto !py-1 !text-[0.75rem]" data-custom-date="${id}" value="${value.date ?? ''}" aria-label="Date for ${value.label ?? 'task'}" />
           <button type="button" class="text-sm text-rose hover:underline" data-custom-remove="${id}" aria-label="Remove ${value.label ?? 'task'}">Remove</button>
         </li>`)

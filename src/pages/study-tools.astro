@@ -53,7 +53,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <button id="pomodoro-reset" class="btn btn-ghost !py-2 !text-[0.8rem]">Reset</button>
         </div>
 
-        <div class="mt-7 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-5">
+        <div class="mt-7 grid grid-cols-2 gap-4 border-t border-line pt-5">
           <label>
             <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">Focus (min)</span>
             <input id="focus-length" type="number" min="1" max="120" value="25" class="field" />
@@ -94,7 +94,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     srEmpty.hidden = reviews.length > 0;
     srList.innerHTML = reviews
       .map((r) => `
-        <li class="rounded-lg border border-white/[0.08] bg-white/[0.02] p-4">
+        <li class="rounded-lg border border-line bg-ink/[0.02] p-4">
           <div class="flex items-start justify-between gap-3">
             <p class="font-semibold text-ink">${r.topic}</p>
             <button type="button" class="text-sm text-rose hover:underline" data-sr-remove="${r.id}">Remove</button>
