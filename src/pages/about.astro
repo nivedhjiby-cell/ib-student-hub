@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/site';
+
+const names = ['Nivedh', 'Vaidat', 'Ian', 'Shreyas', 'Eyoel'];
+---
+
+<BaseLayout
+  title="About"
+  description="IB Blueprint was made by five IB students who wanted better support for the topics the Diploma doesn't explain well."
+>
+  <section class="wrap pt-16 sm:pt-20">
+    <p class="eyebrow">About the project</p>
+    <h1 class="section-title mt-5 max-w-3xl text-[2.7rem] sm:text-[3.7rem]">
+      Made by the people who needed it.
+    </h1>
+
+    <div class="mt-8 max-w-2xl space-y-5 text-[1.02rem] leading-relaxed text-muted">
+      <p>
+        IB Blueprint was made by five IB students — Nivedh, Vaidat, Ian, Shreyas, and Eyoel. We took it
+        on ourselves to help future IB students with the topics we felt we didn't receive sufficient
+        support with.
+      </p>
+      <p>
+        Some of this is stuff your coordinator explains once and expects you to remember. Some of it is
+        the quiet stuff nobody mentions at all: how to pick HL subjects without wrecking your
+        timetable, what a supervisor actually wants from an EE, how to write a CAS reflection that says
+        something. We put the answers in one place so the next cohort doesn't have to piece them
+        together from forums and guesswork.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {names.map((name) => (
+        <div class="card p-5">
+          <span class="grid h-10 w-10 place-items-center rounded-lg border border-violet/30 bg-violet/10 font-[var(--font-display)] text-sm font-bold text-violet">
+            {name.charAt(0)}
+          </span>
+          <p class="mt-4 font-[var(--font-display)] font-semibold text-ink">{name}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap mt-24">
+    <p class="eyebrow">Why it exists</p>
+    <h2 class="section-title mt-4 max-w-2xl text-[2rem] sm:text-[2.6rem]">The gaps we wanted to fill.</h2>
+    <div class="mt-9 grid gap-6 sm:grid-cols-3">
+      {
+        [
+          ['Better answers', 'Straight explanations for the choices and core components that decide a lot more than they should.'],
+          ['Plain language', 'No jargon for its own sake. If a guide cannot be understood on a tired Tuesday, it needs rewriting.'],
+          ['Free to use', 'Every note, tool and link here is available without a paywall or a signup form.'],
+        ].map(([title, body]) => (
+          <div class="border-t border-white/[0.12] pt-5">
+            <h3 class="font-[var(--font-display)] font-semibold text-ink">{title}</h3>
+            <p class="mt-2 text-[0.9rem] leading-relaxed text-muted">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap mt-24">
+    <div class="card flex flex-col gap-6 p-7 sm:p-9 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="font-[var(--font-display)] text-2xl font-bold tracking-tight text-ink">Find what you came for.</h2>
+        <p class="mt-2 text-[0.9rem] text-muted">Start with the guides, or go straight to the calculator.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={withBase('/blog')} class="btn btn-primary">Read the guides <span aria-hidden="true">→</span></a>
+        <a href={withBase('/tools')} class="btn btn-ghost">Open the tools</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

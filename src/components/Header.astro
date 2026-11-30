@@ -5,11 +5,10 @@ const path = Astro.url.pathname;
 const links = [
   { label: 'Guides', href: withBase('/blog'), match: '/blog' },
   { label: 'Tools', href: withBase('/tools'), match: '/tools' },
-  { label: 'About', href: withBase('/#about'), match: '/about' },
+  { label: 'About', href: withBase('/about'), match: '/about' },
 ];
 
-const isActive = (match: string) =>
-  match === '/about' ? false : path.startsWith(withBase(match));
+const isActive = (match: string) => path.startsWith(withBase(match));
 ---
 
 <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#06080f]/80 backdrop-blur-xl">

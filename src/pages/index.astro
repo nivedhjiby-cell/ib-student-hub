@@ -182,6 +182,10 @@ const posts = (await getCollection('posts', ({ data }) => data.featured))
         ))
       }
     </div>
+    <p class="mt-8 text-[0.9rem] text-muted">
+      Built by five students who wanted better support for the DP.
+      <a href={withBase('/about')} class="text-cyan hover:underline">Meet the team →</a>
+    </p>
   </section>
 </BaseLayout>
 
