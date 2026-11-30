@@ -194,7 +194,7 @@ const resources = [
           </label>
           <div>
             <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">CAS</span>
-            <label class="flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.025] px-3 py-2.5 text-[0.85rem] text-[#d8deea]">
+            <label class="flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.025] px-3 py-2.5 text-[0.85rem] text-[#d2e9e6]">
               <input id="cas-done" type="checkbox" checked />
               Requirements met
             </label>
@@ -324,7 +324,7 @@ const resources = [
             </a>
           </h3>
           <p class="mt-2 flex-1 text-[0.88rem] leading-relaxed text-muted">{resource.blurb}</p>
-          <p class="mt-4 border-t border-white/[0.07] pt-4 text-[0.8rem] leading-relaxed text-[#bcc5d6]">
+          <p class="mt-4 border-t border-white/[0.07] pt-4 text-[0.8rem] leading-relaxed text-[#aacccb]">
             <span class="mono text-[0.65rem] uppercase tracking-wider text-violet">Use it like this</span><br />
             {resource.tip}
           </p>
@@ -417,8 +417,8 @@ const resources = [
     breakdownEl.textContent = `Subjects ${subjectTotal} + Core ${core} = ${total}`;
     barEl.style.width = `${Math.min(100, (total / 45) * 100)}%`;
     barEl.style.background = passed
-      ? 'linear-gradient(90deg, #8b7cff, #52e0f2)'
-      : '#ff8199';
+      ? 'linear-gradient(90deg, #3edcb4, #5ce1e6)'
+      : '#ffc4dc';
 
     verdictEl.textContent = passed
       ? '✓ All diploma conditions met — based on what you entered.'
@@ -433,7 +433,7 @@ const resources = [
       .map((c) => {
         const color = c.ok ? 'text-lime' : 'text-rose';
         const box = c.ok ? 'border-lime/20 bg-lime/[0.04]' : 'border-rose/20 bg-rose/[0.04]';
-        const text = c.ok ? 'text-[#d8deea]' : 'text-rose/90';
+        const text = c.ok ? 'text-[#d2e9e6]' : 'text-rose/90';
         return `<li class="flex items-center gap-3 rounded-lg border px-3 py-2 ${box}">
           <span class="${color} text-sm" aria-hidden="true">${c.ok ? '✓' : '!'}</span>
           <span class="flex-1 text-[0.8rem] ${text}">${c.label}</span>

@@ -46,7 +46,7 @@ const { title, description, category, tags, pubDate, updatedDate, readTime, tldr
     {tldr && (
       <div class="tldr mt-10 max-w-3xl">
         <p class="eyebrow !text-violet">The short version</p>
-        <p class="mt-2 text-[0.95rem] leading-relaxed text-[#dfe4ee]">{tldr}</p>
+        <p class="mt-2 text-[0.95rem] leading-relaxed text-[#e0f5ef]">{tldr}</p>
       </div>
     )}
 
@@ -95,7 +95,7 @@ const { title, description, category, tags, pubDate, updatedDate, readTime, tldr
       .map((heading) => {
         const id = heading.id || `section-${heading.textContent?.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
         if (!heading.id) heading.id = id;
-        const indent = heading.tagName === 'H3' ? 'pl-4 text-muted' : 'text-[#d8deea]';
+        const indent = heading.tagName === 'H3' ? 'pl-4 text-muted' : 'text-[#d2e9e6]';
         return `<a href="#${id}" class="block border-l -ml-px border-transparent hover:border-cyan/60 py-1 pl-3 transition ${indent}">${heading.textContent}</a>`;
       })
       .join('');

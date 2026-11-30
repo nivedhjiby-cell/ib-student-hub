@@ -17,7 +17,7 @@ const posts = (await getCollection('posts', ({ data }) => data.featured))
     <div class="wrap grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
         <p class="eyebrow flex items-center gap-3">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#52e0f2]"></span>
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-aqua shadow-[0_0_12px_#5ce1e6]"></span>
           The independent IB companion
         </p>
 
@@ -39,7 +39,7 @@ const posts = (await getCollection('posts', ({ data }) => data.featured))
           </a>
           <a href={withBase('/tools')} class="btn btn-ghost">
             Open the tools
-            <span aria-hidden="true" class="text-violet">→</span>
+            <span aria-hidden="true" class="text-pink">→</span>
           </a>
         </div>
 
@@ -58,18 +58,18 @@ const posts = (await getCollection('posts', ({ data }) => data.featured))
           </div>
           <div>
             <dt class="text-muted">CORE BONUS</dt>
-            <dd class="mt-1 text-lg font-semibold text-violet">+3</dd>
+            <dd class="mt-1 text-lg font-semibold text-pink">+3</dd>
           </div>
         </dl>
       </div>
 
       <!-- Decorative, but factually useful, score preview -->
       <div class="card relative overflow-hidden p-1.5">
-        <div class="rounded-[0.85rem] bg-[#080b13] p-6">
+        <div class="rounded-[0.85rem] bg-[#04151d] p-6">
           <div class="flex items-center gap-2 border-b border-white/[0.07] pb-4">
-            <span class="h-2 w-2 rounded-full bg-rose/70"></span>
-            <span class="h-2 w-2 rounded-full bg-amber/70"></span>
-            <span class="h-2 w-2 rounded-full bg-lime/70"></span>
+            <span class="h-2 w-2 rounded-full bg-pink/70"></span>
+            <span class="h-2 w-2 rounded-full bg-aqua/70"></span>
+            <span class="h-2 w-2 rounded-full bg-jade/70"></span>
             <span class="mono ml-2 text-[0.68rem] text-muted/70">ib://diploma.preview</span>
           </div>
 
@@ -80,7 +80,7 @@ const posts = (await getCollection('posts', ({ data }) => data.featured))
               <span class="mono mb-2 text-sm text-muted">/ 45</span>
             </div>
             <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
-              <div class="h-full w-[76%] rounded-full bg-gradient-to-r from-violet to-cyan"></div>
+              <div class="h-full w-[76%] rounded-full bg-gradient-to-r from-jade to-aqua"></div>
             </div>
             <p class="mono mt-2 text-[0.68rem] text-lime">● 10 points above the 24-point line</p>
           </div>
@@ -93,7 +93,7 @@ const posts = (await getCollection('posts', ({ data }) => data.featured))
 
           <div class="mt-6 rounded-lg border border-white/[0.07] bg-white/[0.025] p-4">
             <p class="mono text-[0.66rem] uppercase tracking-[0.14em] text-muted">Still matters</p>
-            <p class="mt-2 text-[0.82rem] leading-relaxed text-[#c8d0de]">
+            <p class="mt-2 text-[0.82rem] leading-relaxed text-[#bfdad8]">
               No grade 1. No more than two 2s. HL ≥ 12 and SL ≥ 9. An E in the EE or TOK fails the diploma.
             </p>
           </div>
@@ -135,7 +135,7 @@ const posts = (await getCollection('posts', ({ data }) => data.featured))
               'Anyone applying to universities outside their home country, where the diploma is widely understood.',
               'Students who like being tested on how they think, not just what they can memorise.',
             ].map((item) => (
-              <li class="flex gap-3 text-[0.9rem] leading-relaxed text-[#c8d0de]">
+              <li class="flex gap-3 text-[0.9rem] leading-relaxed text-[#bfdad8]">
                 <span class="mt-0.5 text-cyan" aria-hidden="true">✓</span>
                 <span>{item}</span>
               </li>
@@ -152,7 +152,7 @@ const posts = (await getCollection('posts', ({ data }) => data.featured))
 
       <div class="card p-6 sm:p-7">
         <p class="eyebrow">The shape of it</p>
-        <div class="mono mt-5 grid grid-cols-2 gap-2.5 text-[0.72rem] text-[#d8deea]">
+        <div class="mono mt-5 grid grid-cols-2 gap-2.5 text-[0.72rem] text-[#d2e9e6]">
           {
             [
               'Language & literature',
@@ -178,7 +178,7 @@ const posts = (await getCollection('posts', ({ data }) => data.featured))
               ].map(([label, detail]) => (
                 <div class="flex items-start gap-3">
                   <span class="mono w-8 shrink-0 text-[0.72rem] text-cyan">{label}</span>
-                  <span class="text-[0.84rem] leading-snug text-[#c8d0de]">{detail}</span>
+                  <span class="text-[0.84rem] leading-snug text-[#bfdad8]">{detail}</span>
                 </div>
               ))
             }
