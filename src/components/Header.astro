@@ -1,0 +1,50 @@
+---
+import { withBase } from '../utils/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { label: 'Guides', href: withBase('/blog'), match: '/blog' },
+  { label: 'Tools', href: withBase('/tools'), match: '/tools' },
+  { label: 'About', href: withBase('/#about'), match: '/about' },
+];
+
+const isActive = (match: string) =>
+  match === '/about' ? false : path.startsWith(withBase(match));
+---
+
+<header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#06080f]/80 backdrop-blur-xl">
+  <div class="wrap flex h-16 items-center justify-between gap-4">
+    <a href={withBase('/')} class="group flex items-center gap-2.5" aria-label="IB Blueprint home">
+      <span class="grid h-8 w-8 place-items-center rounded-lg border border-violet/40 bg-violet/10 text-violet transition group-hover:border-cyan/60">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.6" />
+          <path d="M4 15.5 9.5 10l4 4L20 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="9.5" cy="10" r="1.4" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="font-[var(--font-display)] text-[0.98rem] font-bold tracking-tight text-ink">
+        IB<span class="text-violet">/</span>Blueprint
+      </span>
+    </a>
+
+    <nav aria-label="Main navigation" class="flex items-center gap-1 sm:gap-2">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.match) ? 'page' : undefined}
+          class:list={[
+            'rounded-lg px-2.5 py-1.5 text-[0.82rem] font-medium transition sm:px-3.5',
+            isActive(link.match)
+              ? 'bg-white/[0.07] text-ink'
+              : 'text-muted hover:bg-white/[0.05] hover:text-ink',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href={withBase('/tools')} class="btn btn-primary ml-1 !hidden !px-3.5 !py-1.5 !text-[0.8rem] sm:!inline-flex">
+        Points calculator
+      </a>
+    </nav>
+  </div>
+</header>

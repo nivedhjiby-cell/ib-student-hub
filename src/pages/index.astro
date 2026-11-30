@@ -1,0 +1,208 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { CATEGORIES, withBase } from '../utils/site';
+
+const posts = (await getCollection('posts', ({ data }) => data.featured))
+  .sort((a, b) => (a.data.pubDate > b.data.pubDate ? -1 : 1));
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden pb-10 pt-16 sm:pt-24">
+    <div class="wrap grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+      <div>
+        <p class="eyebrow flex items-center gap-3">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#52e0f2]"></span>
+          The independent IB companion
+        </p>
+
+        <h1 class="section-title mt-6 text-[3.15rem] leading-[0.98] sm:text-[4.6rem] lg:text-[5.1rem]">
+          The IB,<br />
+          <span class="gradient-text">mapped out.</span>
+        </h1>
+
+        <p class="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-muted sm:text-[1.15rem]">
+          Subject choices, 4,000-word essays, lab reports, and a points total that quietly decides
+          everything. Clear guides and free tools for people actually doing the Diploma — written
+          without the jargon.
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#guides" class="btn btn-primary">
+            Read the guides
+            <span aria-hidden="true">↘</span>
+          </a>
+          <a href={withBase('/tools')} class="btn btn-ghost">
+            Open the tools
+            <span aria-hidden="true" class="text-violet">→</span>
+          </a>
+        </div>
+
+        <dl class="mono mt-11 flex flex-wrap gap-x-9 gap-y-4 border-t border-white/[0.08] pt-6 text-[0.74rem]">
+          <div>
+            <dt class="text-muted">SUBJECTS</dt>
+            <dd class="mt-1 text-lg font-semibold text-ink">6</dd>
+          </div>
+          <div>
+            <dt class="text-muted">MAX POINTS</dt>
+            <dd class="mt-1 text-lg font-semibold text-ink">45</dd>
+          </div>
+          <div>
+            <dt class="text-muted">TO PASS</dt>
+            <dd class="mt-1 text-lg font-semibold text-lime">24</dd>
+          </div>
+          <div>
+            <dt class="text-muted">CORE BONUS</dt>
+            <dd class="mt-1 text-lg font-semibold text-violet">+3</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Decorative, but factually useful, score preview -->
+      <div class="card relative overflow-hidden p-1.5">
+        <div class="rounded-[0.85rem] bg-[#080b13] p-6">
+          <div class="flex items-center gap-2 border-b border-white/[0.07] pb-4">
+            <span class="h-2 w-2 rounded-full bg-rose/70"></span>
+            <span class="h-2 w-2 rounded-full bg-amber/70"></span>
+            <span class="h-2 w-2 rounded-full bg-lime/70"></span>
+            <span class="mono ml-2 text-[0.68rem] text-muted/70">ib://diploma.preview</span>
+          </div>
+
+          <div class="mt-7">
+            <p class="mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">Projected total</p>
+            <div class="mt-2 flex items-end gap-2">
+              <span class="font-[var(--font-display)] text-[4.6rem] font-bold leading-none tracking-tight text-ink">34</span>
+              <span class="mono mb-2 text-sm text-muted">/ 45</span>
+            </div>
+            <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
+              <div class="h-full w-[76%] rounded-full bg-gradient-to-r from-violet to-cyan"></div>
+            </div>
+            <p class="mono mt-2 text-[0.68rem] text-lime">● 10 points above the 24-point line</p>
+          </div>
+
+          <div class="mono mt-8 space-y-3 border-t border-white/[0.07] pt-6 text-[0.78rem]">
+            <div class="flex justify-between"><span class="text-muted">6 subjects</span><span class="text-ink">31 pts</span></div>
+            <div class="flex justify-between"><span class="text-muted">EE + TOK (B / B)</span><span class="text-violet">+2 pts</span></div>
+            <div class="flex justify-between"><span class="text-muted">CAS</span><span class="text-lime">complete</span></div>
+          </div>
+
+          <div class="mt-6 rounded-lg border border-white/[0.07] bg-white/[0.025] p-4">
+            <p class="mono text-[0.66rem] uppercase tracking-[0.14em] text-muted">Still matters</p>
+            <p class="mt-2 text-[0.82rem] leading-relaxed text-[#c8d0de]">
+              No grade 1. No more than two 2s. HL ≥ 12 and SL ≥ 9. An E in the EE or TOK fails the diploma.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured guides + filters -->
+  <section id="guides" class="wrap pt-16 sm:pt-24">
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow">01 / Featured guides</p>
+        <h2 class="section-title mt-4 max-w-2xl text-[2.1rem] sm:text-[2.8rem]">
+          Start with the bits nobody warns you about.
+        </h2>
+      </div>
+      <a href={withBase('/blog')} class="shrink-0 text-sm text-muted transition hover:text-cyan">
+        All guides <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-9 flex flex-wrap gap-2" role="group" aria-label="Filter guides by topic">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All guides</button>
+      {CATEGORIES.map((category) => (
+        <button type="button" class="chip" data-filter={category} aria-pressed="false">{category}</button>
+      ))}
+    </div>
+
+    <div id="guide-grid" class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post, i) => <PostCard post={post} index={i + 1} />)}
+    </div>
+    <p id="filter-empty" class="card mt-7 p-8 text-center text-sm text-muted" hidden>
+      No guides under this tag yet. Check back soon — or open the tools page for free resources.
+    </p>
+  </section>
+
+  <!-- Tools teaser -->
+  <section class="wrap mt-28">
+    <div class="card grid gap-10 p-7 sm:p-10 md:grid-cols-2 md:items-center">
+      <div>
+        <p class="eyebrow">02 / Tools</p>
+        <h2 class="section-title mt-4 text-[2rem] sm:text-[2.5rem]">Numbers and resources, in one place.</h2>
+        <p class="mt-5 leading-relaxed text-muted">
+          Plug your predicted grades into the points calculator and see every diploma condition at
+          once — including the HL/SL minimums people forget. Then raid the free resource directory for
+          past papers, citation tools, and spaced-repetition apps.
+        </p>
+        <a href={withBase('/tools')} class="btn btn-primary mt-7">
+          Open IB Tools <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <ul class="space-y-3">
+        {
+          [
+            ['01', 'Points calculator', 'Six subjects, EE + TOK matrix, and all eight pass conditions.'],
+            ['02', 'Past-paper strategy', 'What to do with a paper after you have finished it.'],
+            ['03', 'Free resource directory', 'Hand-picked tools that cost nothing and work well.'],
+          ].map(([num, title_, desc]) => (
+            <li class="card flex gap-4 p-4">
+              <span class="mono pt-0.5 text-[0.7rem] text-violet">{num}</span>
+              <div>
+                <p class="font-[var(--font-display)] font-semibold text-ink">{title_}</p>
+                <p class="mt-1 text-[0.85rem] leading-relaxed text-muted">{desc}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="wrap mt-28">
+    <p class="eyebrow">03 / How this works</p>
+    <h2 class="section-title mt-4 max-w-2xl text-[2rem] sm:text-[2.5rem]">Small on purpose.</h2>
+    <div class="mt-9 grid gap-5 sm:grid-cols-3">
+      {
+        [
+          ['Plain language', 'No "unlock your potential." Just what to do on Monday morning.'],
+          ['Easy to extend', 'Every guide is a Markdown file in posts/. Add one, push, and it is live.'],
+          ['No tracking, no paywall', 'Static site, free resources, nothing hiding behind a signup form.'],
+        ].map(([title_, desc]) => (
+          <div class="border-t border-white/[0.12] pt-5">
+            <h3 class="font-[var(--font-display)] font-semibold text-ink">{title_}</h3>
+            <p class="mt-2 text-[0.9rem] leading-relaxed text-muted">{desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-post-card]');
+  const empty = document.querySelector<HTMLElement>('#filter-empty');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter ?? 'all';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const tags = (card.dataset.tags ?? '').split('|');
+        const show = filter === 'all' || tags.includes(filter);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (empty) empty.hidden = visible !== 0;
+    });
+  });
+</script>

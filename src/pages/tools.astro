@@ -1,0 +1,510 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const subjectNames = ['Language A', 'Language B', 'Individuals & Societies', 'Sciences', 'Mathematics', 'Subject 6'];
+const exampleGrades = [5, 6, 5, 5, 6, 4];
+const exampleLevels = ['HL', 'SL', 'HL', 'HL', 'SL', 'SL'];
+const grades = Array.from({ length: 8 }, (_, i) => i);
+
+const coreGrades = ['A', 'B', 'C', 'D', 'E'];
+// EE rows → TOK columns. null = failing condition (an E in either component).
+const matrix: Record<string, Record<string, number | null>> = {
+  A: { A: 3, B: 3, C: 2, D: 2, E: null },
+  B: { A: 3, B: 2, C: 2, D: 1, E: null },
+  C: { A: 2, B: 2, C: 1, D: 0, E: null },
+  D: { A: 2, B: 1, C: 0, D: 0, E: null },
+  E: { A: null, B: null, C: null, D: null, E: null },
+};
+
+const resourceCategories = ['Past papers', 'Citation & research', 'Spaced repetition', 'Subject help', 'Planning'];
+
+const resources = [
+  {
+    name: 'IB Documents',
+    url: 'https://ibdocuments.com/',
+    category: 'Past papers',
+    blurb: 'The most useful archive of past papers, markschemes and old subject guides. Filter by subject, level and year.',
+    tip: 'Do the paper timed, then mark it with the official markscheme. The gap between your answer and the mark scheme is the revision material.',
+  },
+  {
+    name: 'IBO curriculum pages',
+    url: 'https://www.ibo.org/programmes/diploma-programme/curriculum/',
+    category: 'Past papers',
+    blurb: 'The source of truth: current subject guides, assessment weightings and the official command-term list.',
+    tip: 'Check this before trusting any checklist that says "HL content is just more content." The guide tells you exactly what can be examined.',
+  },
+  {
+    name: 'RevisionDojo',
+    url: 'https://www.revisiondojo.com/',
+    category: 'Past papers',
+    blurb: 'IB-specific explanations, grade boundaries and practice questions, with a decent free section.',
+    tip: 'Good for a second explanation when your textbook wording is not landing. Still use official papers for exam practice.',
+  },
+  {
+    name: 'IB Source',
+    url: 'https://www.ibsource.net/',
+    category: 'Past papers',
+    blurb: 'Older papers and notes organised by subject and level. Handy for extra question volume.',
+    tip: 'Treat older papers as drills, not predictions. Syllabuses change, so cross-check topics against your current guide.',
+  },
+  {
+    name: 'Zotero',
+    url: 'https://www.zotero.org/',
+    category: 'Citation & research',
+    blurb: 'Free reference manager that saves sources from your browser and formats citations in Word or Google Docs.',
+    tip: 'Set it up in week one of the EE. Future-you will not want to rebuild a 30-source bibliography from memory.',
+  },
+  {
+    name: 'MyBib',
+    url: 'https://www.mybib.com/',
+    category: 'Citation & research',
+    blurb: 'A quick, free citation generator for APA, MLA, Chicago and Harvard styles.',
+    tip: 'Always verify the generated citation against Purdue OWL — generators love to invent missing author names.',
+  },
+  {
+    name: 'Purdue OWL',
+    url: 'https://owl.purdue.edu/',
+    category: 'Citation & research',
+    blurb: 'The clearest free guide to citation styles, in-text citations and avoiding accidental plagiarism.',
+    tip: 'Use it to learn the pattern, not just to copy an entry. Examiners can spot a bibliography nobody understands.',
+  },
+  {
+    name: 'Google Scholar',
+    url: 'https://scholar.google.com/',
+    category: 'Citation & research',
+    blurb: 'Search academic papers and see how often each one has been cited — useful for finding the conversation around your EE topic.',
+    tip: 'Read the abstract and conclusion first. If neither helps your research question, skip the paper.',
+  },
+  {
+    name: 'Anki',
+    url: 'https://apps.ankiweb.net/',
+    category: 'Spaced repetition',
+    blurb: 'The classic free spaced-repetition app. Desktop and Android are free; iOS is paid.',
+    tip: 'Make cards that ask one thing. "Define mitosis" beats a card with six facts crammed into one paragraph.',
+  },
+  {
+    name: 'RemNote',
+    url: 'https://www.remnote.com/',
+    category: 'Spaced repetition',
+    blurb: 'Notes and flashcards in one place, so anything you write can become a review card.',
+    tip: 'Good if you take notes on a laptop anyway. The free tier is enough for a single subject.',
+  },
+  {
+    name: 'Obsidian',
+    url: 'https://obsidian.md/',
+    category: 'Spaced repetition',
+    blurb: 'Local Markdown notes with links between ideas. Free for personal use.',
+    tip: 'Link each note to a syllabus statement. It makes revision feel like a map instead of a pile.',
+  },
+  {
+    name: 'BioNinja',
+    url: 'https://bioninja.com.au/',
+    category: 'Subject help',
+    blurb: 'Free, compact IB Biology notes that follow the syllabus closely.',
+    tip: 'Use it to fill gaps after a bad test, not as your only source — the short format skips the reasoning you need for extended answers.',
+  },
+  {
+    name: 'Chemguide',
+    url: 'https://www.chemguide.co.uk/',
+    category: 'Subject help',
+    blurb: 'Deep, plain-English explanations of chemistry topics, especially structure and bonding.',
+    tip: 'Excellent when you understand the calculation but not why the reaction happens at all.',
+  },
+  {
+    name: 'Physics & Maths Tutor',
+    url: 'https://www.pmtutor.org/',
+    category: 'Subject help',
+    blurb: 'A large free bank of physics and maths worksheets, including IB-tagged material.',
+    tip: 'Good for extra practice on a single fragile topic. Check the specification label before you commit.',
+  },
+  {
+    name: 'Khan Academy',
+    url: 'https://www.khanacademy.org/',
+    category: 'Subject help',
+    blurb: 'Free video lessons and exercises for maths and science fundamentals.',
+    tip: 'Best for patching a shaky prerequisite from Grade 10 that is now making Grade 12 painful.',
+  },
+  {
+    name: 'Notion',
+    url: 'https://www.notion.so/',
+    category: 'Planning',
+    blurb: 'A free flexible workspace for a CAS log, EE timeline and revision tracker.',
+    tip: 'Keep one database with a date and a status column. Over-designed systems are systems you stop using.',
+  },
+];
+---
+
+<BaseLayout
+  title="IB Tools & Free Resources"
+  description="A working IB Diploma points calculator with all pass conditions, the EE/TOK core matrix, and a curated directory of free study tools."
+>
+  <section class="wrap pt-16 sm:pt-20">
+    <p class="eyebrow">The toolbox</p>
+    <h1 class="section-title mt-5 max-w-3xl text-[2.7rem] sm:text-[3.6rem]">Check the numbers. Steal the tools.</h1>
+    <p class="mt-5 max-w-2xl text-[1.02rem] leading-relaxed text-muted">
+      A points calculator that shows the whole picture — not just the total — and a short list of free
+      resources that are actually worth your time.
+    </p>
+  </section>
+
+  <!-- Calculator -->
+  <section id="calculator" class="wrap mt-14 scroll-mt-24">
+    <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="card p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="font-[var(--font-display)] text-2xl font-bold tracking-tight text-ink">Diploma points calculator</h2>
+            <p class="mt-2 text-[0.88rem] text-muted">Six subjects (1–7) plus up to 3 core points. Prefilled with an example — edit anything.</p>
+          </div>
+          <span class="pill">MAX 45</span>
+        </div>
+
+        <div class="mt-7 space-y-2.5">
+          <div class="mono grid grid-cols-[1fr_76px_78px] gap-2 px-1 text-[0.65rem] uppercase tracking-wider text-muted/80">
+            <span>Subject</span><span>Level</span><span>Grade</span>
+          </div>
+          {subjectNames.map((name, i) => (
+            <div class="grid grid-cols-[1fr_76px_78px] items-center gap-2" data-subject>
+              <input class="field subject-name" type="text" value={name} aria-label={`Subject ${i + 1} name`} />
+              <select class="field level-select" aria-label={`Subject ${i + 1} level`}>
+                <option value="HL" selected={exampleLevels[i] === 'HL'}>HL</option>
+                <option value="SL" selected={exampleLevels[i] === 'SL'}>SL</option>
+              </select>
+              <select class="field grade-select" aria-label={`Subject ${i + 1} grade`}>
+                {grades.map((grade) => (
+                  <option value={grade} selected={grade === exampleGrades[i]}>{grade === 0 ? '—' : grade}</option>
+                ))}
+              </select>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-7 grid gap-4 border-t border-white/[0.08] pt-6 sm:grid-cols-3">
+          <label class="block">
+            <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">EE grade</span>
+            <select id="ee-grade" class="field">
+              {coreGrades.map((g) => <option value={g} selected={g === 'B'}>{g}</option>)}
+            </select>
+          </label>
+          <label class="block">
+            <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">TOK grade</span>
+            <select id="tok-grade" class="field">
+              {coreGrades.map((g) => <option value={g} selected={g === 'B'}>{g}</option>)}
+            </select>
+          </label>
+          <div>
+            <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">CAS</span>
+            <label class="flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.025] px-3 py-2.5 text-[0.85rem] text-[#d8deea]">
+              <input id="cas-done" type="checkbox" checked />
+              Requirements met
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2.5">
+          <button type="button" id="load-example" class="btn btn-ghost !py-2 !text-[0.8rem]">Load example</button>
+          <button type="button" id="reset-calc" class="btn btn-ghost !py-2 !text-[0.8rem]">Clear grades</button>
+        </div>
+      </div>
+
+      <!-- Live result -->
+      <div class="card self-start p-6 sm:p-8 lg:sticky lg:top-24">
+        <p class="eyebrow">Live result</p>
+        <div class="mt-4 flex items-end gap-2">
+          <span id="total" class="font-[var(--font-display)] text-[4.5rem] font-bold leading-none tracking-tight">33</span>
+          <span class="mono mb-2 text-sm text-muted">/ 45</span>
+        </div>
+        <div class="mt-5 h-2 w-full overflow-hidden rounded-full bg-white/[0.07]">
+          <div id="bar" class="h-full w-0 rounded-full transition-all duration-300"></div>
+        </div>
+        <p id="breakdown" class="mono mt-3 text-[0.72rem] text-muted">Subjects 31 + Core 2 = 33</p>
+
+        <div id="verdict" class="mt-6 rounded-xl border px-4 py-3 text-sm font-semibold" role="status" aria-live="polite"></div>
+
+        <p class="eyebrow mt-8">Diploma conditions</p>
+        <ul id="checks" class="mt-4 space-y-2"></ul>
+
+        <p class="mt-7 border-t border-white/[0.08] pt-5 text-[0.76rem] leading-relaxed text-muted">
+          Estimates only. Your school confirms CAS, and the IB also requires no N grade and no academic-misconduct penalty. Official results come from the IB.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core matrix -->
+  <section class="wrap mt-20">
+    <div class="card overflow-hidden">
+      <div class="p-6 sm:p-8">
+        <p class="eyebrow">The core matrix</p>
+        <h2 class="section-title mt-3 text-2xl">EE + TOK = 0 to 3 points</h2>
+        <p class="mt-3 max-w-2xl text-[0.9rem] leading-relaxed text-muted">
+          Find your EE grade in the left column and your TOK grade along the top. Click a cell to load it into the calculator.
+        </p>
+      </div>
+      <div class="overflow-x-auto border-t border-white/[0.07]">
+        <table class="mono w-full min-w-[520px] text-center text-[0.82rem]">
+          <thead>
+            <tr class="border-b border-white/[0.07] text-muted">
+              <th class="px-5 py-3 text-left font-normal">EE ↓ / TOK →</th>
+              {coreGrades.map((g) => <th class="px-4 py-3 font-normal">{g}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {coreGrades.map((ee) => (
+              <tr class="border-b border-white/[0.05] last:border-0">
+                <th class="px-5 py-2.5 text-left font-normal text-violet">{ee}</th>
+                {coreGrades.map((tok) => {
+                  const value = matrix[ee][tok];
+                  return (
+                    <td class="px-2 py-1.5">
+                      <button
+                        type="button"
+                        data-matrix-cell
+                        data-ee={ee}
+                        data-tok={tok}
+                        class:list={[
+                          'w-11 rounded-md border px-2 py-1.5 transition',
+                          value === null
+                            ? 'border-rose/25 bg-rose/[0.06] text-rose/80 hover:border-rose/60'
+                            : 'border-white/10 bg-white/[0.03] text-ink hover:border-cyan/60 hover:bg-cyan/10',
+                        ]}
+                        aria-label={`EE ${ee}, TOK ${tok}: ${value === null ? 'failing condition' : `${value} points`}`}
+                      >
+                        {value === null ? '✕' : value}
+                      </button>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mono border-t border-white/[0.07] px-6 py-4 text-[0.72rem] text-muted sm:px-8">
+        ✕ = an E in either component is a failing condition, regardless of total points.
+      </p>
+    </div>
+  </section>
+
+  <!-- Resource directory -->
+  <section id="resources" class="wrap mt-24 scroll-mt-24">
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow">Free resource directory</p>
+        <h2 class="section-title mt-4 max-w-2xl text-[2rem] sm:text-[2.6rem]">Useful, free, and worth bookmarking.</h2>
+      </div>
+      <label class="block w-full sm:w-64">
+        <span class="sr-only">Search resources</span>
+        <input id="resource-search" type="search" placeholder="Search resources…" class="field" />
+      </label>
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter resources by type">
+      <button type="button" class="chip" data-resource-filter="all" aria-pressed="true">All resources</button>
+      {resourceCategories.map((category) => (
+        <button type="button" class="chip" data-resource-filter={category} aria-pressed="false">{category}</button>
+      ))}
+    </div>
+
+    <div id="resource-grid" class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {resources.map((resource) => (
+        <article
+          class="card card-hover group relative flex h-full flex-col p-6"
+          data-resource
+          data-resource-category={resource.category}
+          data-resource-text={`${resource.name} ${resource.category} ${resource.blurb} ${resource.tip}`.toLowerCase()}
+        >
+          <div class="flex items-start justify-between gap-3">
+            <span class="pill !text-[0.6rem]">{resource.category}</span>
+            <span class="text-muted transition group-hover:text-cyan" aria-hidden="true">↗</span>
+          </div>
+          <h3 class="mt-5 font-[var(--font-display)] text-lg font-bold text-ink">
+            <a href={resource.url} target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0">
+              {resource.name}
+            </a>
+          </h3>
+          <p class="mt-2 flex-1 text-[0.88rem] leading-relaxed text-muted">{resource.blurb}</p>
+          <p class="mt-4 border-t border-white/[0.07] pt-4 text-[0.8rem] leading-relaxed text-[#bcc5d6]">
+            <span class="mono text-[0.65rem] uppercase tracking-wider text-violet">Use it like this</span><br />
+            {resource.tip}
+          </p>
+        </article>
+      ))}
+    </div>
+    <p id="resource-empty" class="py-10 text-center text-sm text-muted" hidden>Nothing matches that search.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  /* ---------- Points calculator ---------- */
+  const MATRIX: Record<string, Record<string, number | null>> = {
+    A: { A: 3, B: 3, C: 2, D: 2, E: null },
+    B: { A: 3, B: 2, C: 2, D: 1, E: null },
+    C: { A: 2, B: 2, C: 1, D: 0, E: null },
+    D: { A: 2, B: 1, C: 0, D: 0, E: null },
+    E: { A: null, B: null, C: null, D: null, E: null },
+  };
+
+  const EXAMPLE_GRADES = [5, 6, 5, 5, 6, 4];
+  const EXAMPLE_LEVELS = ['HL', 'SL', 'HL', 'HL', 'SL', 'SL'];
+
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-subject]'));
+  const eeSelect = document.querySelector<HTMLSelectElement>('#ee-grade')!;
+  const tokSelect = document.querySelector<HTMLSelectElement>('#tok-grade')!;
+  const casInput = document.querySelector<HTMLInputElement>('#cas-done')!;
+  const totalEl = document.querySelector<HTMLElement>('#total')!;
+  const barEl = document.querySelector<HTMLElement>('#bar')!;
+  const breakdownEl = document.querySelector<HTMLElement>('#breakdown')!;
+  const verdictEl = document.querySelector<HTMLElement>('#verdict')!;
+  const checksEl = document.querySelector<HTMLElement>('#checks')!;
+
+  function readSubjects() {
+    return rows.map((row) => ({
+      grade: Number((row.querySelector('.grade-select') as HTMLSelectElement).value) || 0,
+      level: (row.querySelector('.level-select') as HTMLSelectElement).value,
+    }));
+  }
+
+  function evaluate() {
+    const subjects = readSubjects();
+    const ee = eeSelect.value;
+    const tok = tokSelect.value;
+    const rawCore = MATRIX[ee]?.[tok];
+    const core = rawCore == null ? 0 : rawCore;
+    const subjectTotal = subjects.reduce((sum, s) => sum + s.grade, 0);
+    const total = subjectTotal + core;
+
+    const hl = subjects.filter((s) => s.level === 'HL').map((s) => s.grade);
+    const sl = subjects.filter((s) => s.level === 'SL').map((s) => s.grade);
+    const hlTop = hl.length === 4 ? [...hl].sort((a, b) => b - a).slice(0, 3) : hl;
+    const hlPoints = hlTop.reduce((sum, g) => sum + g, 0);
+    const slPoints = sl.reduce((sum, g) => sum + g, 0);
+    const slTarget = sl.length === 2 ? 5 : 9;
+
+    const graded = subjects.filter((s) => s.grade > 0).length;
+    const ones = subjects.filter((s) => s.grade === 1).length;
+    const twos = subjects.filter((s) => s.grade === 2).length;
+    const lowGrades = subjects.filter((s) => s.grade > 0 && s.grade <= 3).length;
+    const validSplit =
+      (hl.length === 3 && sl.length === 3) || (hl.length === 4 && sl.length === 2);
+    const coreValid = ee !== '' && tok !== '' && ee !== 'E' && tok !== 'E';
+
+    const checks = [
+      { label: 'A grade in all six subjects', ok: graded === 6, hint: `${graded}/6` },
+      { label: 'At least 24 total points', ok: total >= 24, hint: `${total}/24` },
+      { label: 'No grade 1 in any subject', ok: ones === 0, hint: `${ones}` },
+      { label: 'No more than two grade 2s', ok: twos <= 2, hint: `${twos}` },
+      { label: 'No more than three grades of 3 or below', ok: lowGrades <= 3, hint: `${lowGrades}` },
+      {
+        label: hl.length === 4 ? 'HL at least 12 points (best 3 of 4)' : 'HL at least 12 points',
+        ok: hlPoints >= 12,
+        hint: `${hlPoints}`,
+      },
+      {
+        label: sl.length === 2 ? 'SL at least 5 points (two-SL rule)' : 'SL at least 9 points',
+        ok: slPoints >= slTarget,
+        hint: `${slPoints}`,
+      },
+      { label: 'No E in the EE or TOK', ok: coreValid, hint: `${ee}/${tok}` },
+      { label: 'CAS requirements completed', ok: casInput.checked, hint: casInput.checked ? 'yes' : 'no' },
+      { label: 'Valid HL/SL split (3+3 or 4+2)', ok: validSplit, hint: `${hl.length}+${sl.length}` },
+    ];
+
+    const passed = checks.every((c) => c.ok);
+
+    totalEl.textContent = String(total);
+    totalEl.className = `font-[var(--font-display)] text-[4.5rem] font-bold leading-none tracking-tight ${passed ? 'text-lime' : 'text-ink'}`;
+    breakdownEl.textContent = `Subjects ${subjectTotal} + Core ${core} = ${total}`;
+    barEl.style.width = `${Math.min(100, (total / 45) * 100)}%`;
+    barEl.style.background = passed
+      ? 'linear-gradient(90deg, #8b7cff, #52e0f2)'
+      : '#ff8199';
+
+    verdictEl.textContent = passed
+      ? '✓ All diploma conditions met — based on what you entered.'
+      : '! Not yet — check the conditions below.';
+    verdictEl.className = `mt-6 rounded-xl border px-4 py-3 text-sm font-semibold ${
+      passed
+        ? 'border-lime/30 bg-lime/[0.07] text-lime'
+        : 'border-rose/30 bg-rose/[0.07] text-rose'
+    }`;
+
+    checksEl.innerHTML = checks
+      .map((c) => {
+        const color = c.ok ? 'text-lime' : 'text-rose';
+        const box = c.ok ? 'border-lime/20 bg-lime/[0.04]' : 'border-rose/20 bg-rose/[0.04]';
+        const text = c.ok ? 'text-[#d8deea]' : 'text-rose/90';
+        return `<li class="flex items-center gap-3 rounded-lg border px-3 py-2 ${box}">
+          <span class="${color} text-sm" aria-hidden="true">${c.ok ? '✓' : '!'}</span>
+          <span class="flex-1 text-[0.8rem] ${text}">${c.label}</span>
+          <span class="mono text-[0.68rem] text-muted">${c.hint}</span>
+        </li>`;
+      })
+      .join('');
+  }
+
+  document.querySelectorAll<HTMLSelectElement>('.grade-select, .level-select, #ee-grade, #tok-grade').forEach((el) =>
+    el.addEventListener('change', evaluate),
+  );
+  casInput.addEventListener('change', evaluate);
+
+  document.querySelector('#load-example')?.addEventListener('click', () => {
+    rows.forEach((row, i) => {
+      (row.querySelector('.grade-select') as HTMLSelectElement).value = String(EXAMPLE_GRADES[i]);
+      (row.querySelector('.level-select') as HTMLSelectElement).value = EXAMPLE_LEVELS[i];
+    });
+    eeSelect.value = 'B';
+    tokSelect.value = 'B';
+    casInput.checked = true;
+    evaluate();
+  });
+
+  document.querySelector('#reset-calc')?.addEventListener('click', () => {
+    rows.forEach((row) => {
+      (row.querySelector('.grade-select') as HTMLSelectElement).value = '0';
+    });
+    evaluate();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-matrix-cell]').forEach((cell) => {
+    cell.addEventListener('click', () => {
+      eeSelect.value = cell.dataset.ee ?? 'A';
+      tokSelect.value = cell.dataset.tok ?? 'A';
+      evaluate();
+      document.querySelector('#calculator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  evaluate();
+
+  /* ---------- Resource directory ---------- */
+  const searchInput = document.querySelector<HTMLInputElement>('#resource-search');
+  const resourceButtons = document.querySelectorAll<HTMLButtonElement>('[data-resource-filter]');
+  const resourceCards = document.querySelectorAll<HTMLElement>('[data-resource]');
+  const resourceEmpty = document.querySelector<HTMLElement>('#resource-empty');
+  let activeCategory = 'all';
+
+  function filterResources() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    let visible = 0;
+    resourceCards.forEach((card) => {
+      const category = card.dataset.resourceCategory ?? '';
+      const text = card.dataset.resourceText ?? '';
+      const show =
+        (activeCategory === 'all' || category === activeCategory) &&
+        (query === '' || text.includes(query));
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (resourceEmpty) resourceEmpty.hidden = visible !== 0;
+  }
+
+  searchInput?.addEventListener('input', filterResources);
+  resourceButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.resourceFilter ?? 'all';
+      resourceButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      filterResources();
+    });
+  });
+</script>

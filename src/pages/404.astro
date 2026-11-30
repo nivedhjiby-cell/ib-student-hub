@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/site';
+---
+
+<BaseLayout title="Page not found" description="That page does not exist.">
+  <section class="wrap flex min-h-[60vh] flex-col items-start justify-center py-20">
+    <p class="mono text-sm text-cyan">404 / OFF THE MAP</p>
+    <h1 class="section-title mt-6 text-[3.2rem] sm:text-[4.5rem]">Wrong turn.</h1>
+    <p class="mt-4 max-w-md text-muted">
+      That page is not in the blueprint. Try the guides or the tools instead.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={withBase('/')} class="btn btn-primary">Back home</a>
+      <a href={withBase('/blog')} class="btn btn-ghost">Read the guides</a>
+    </div>
+  </section>
+</BaseLayout>

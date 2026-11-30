@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const overlap = (other: typeof post) =>
+  (other.data.category === post.data.category ? 1 : 0) +
+  other.data.tags.filter((tag) => post.data.tags.includes(tag)).length;
+
+const related = (await getCollection('posts'))
+  .filter((other) => other.id !== post.id)
+  .sort((a, b) => overlap(b) - overlap(a))
+  .slice(0, 2);
+---
+
+<PostLayout post={post} related={related}>
+  <Content />
+</PostLayout>

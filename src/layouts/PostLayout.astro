@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { formatDate, withBase } from '../utils/site';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  related: CollectionEntry<'posts'>[];
+}
+
+const { post, related } = Astro.props;
+const { title, description, category, tags, pubDate, updatedDate, readTime, tldr } = post.data;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="wrap pt-14 sm:pt-20">
+    <a href={withBase('/blog')} class="mono inline-flex items-center gap-2 text-xs text-muted transition hover:text-cyan">
+      <span aria-hidden="true">←</span> All guides
+    </a>
+
+    <header class="mt-8 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="pill">{category}</span>
+        {tags.filter((tag) => tag !== category).map((tag) => (
+          <span class="mono rounded-full border border-white/10 px-2.5 py-1 text-[0.68rem] text-muted">{tag}</span>
+        ))}
+      </div>
+
+      <h1 class="section-title mt-6 text-[2.35rem] sm:text-[3.1rem]">{title}</h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted sm:text-xl">{description}</p>
+
+      <div class="mono mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.76rem] text-muted">
+        <span>{formatDate(pubDate)}</span>
+        <span class="text-white/20">/</span>
+        <span>{readTime} read</span>
+        {updatedDate && (
+          <>
+            <span class="text-white/20">/</span>
+            <span>Updated {formatDate(updatedDate)}</span>
+          </>
+        )}
+      </div>
+    </header>
+
+    {tldr && (
+      <div class="tldr mt-10 max-w-3xl">
+        <p class="eyebrow !text-violet">The short version</p>
+        <p class="mt-2 text-[0.95rem] leading-relaxed text-[#dfe4ee]">{tldr}</p>
+      </div>
+    )}
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_220px]">
+      <div class="article max-w-[46rem]">
+        <slot />
+      </div>
+
+      <aside class="hidden lg:block">
+        <div class="sticky top-24">
+          <p class="eyebrow mb-4">On this page</p>
+          <nav id="toc" class="space-y-2 border-l border-white/10 text-[0.82rem]" aria-label="Table of contents"></nav>
+          <div class="mt-8 border-t border-white/[0.08] pt-5">
+            <p class="text-[0.78rem] leading-relaxed text-muted">
+              Spot something out of date? IB rules change — always double-check your subject guide and your coordinator.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="wrap mt-24">
+      <div class="mb-7 flex items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">Keep going</p>
+          <h2 class="section-title mt-3 text-2xl">More from the blueprint</h2>
+        </div>
+        <a href={withBase('/blog')} class="text-sm text-muted transition hover:text-cyan">All guides →</a>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {related.map((item) => <PostCard post={item} />)}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  // Build a lightweight table of contents from the rendered headings.
+  const toc = document.querySelector<HTMLElement>('#toc');
+  const headings = document.querySelectorAll<HTMLHeadingElement>('.article h2, .article h3');
+
+  if (toc && headings.length > 0) {
+    toc.innerHTML = Array.from(headings)
+      .map((heading) => {
+        const id = heading.id || `section-${heading.textContent?.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+        if (!heading.id) heading.id = id;
+        const indent = heading.tagName === 'H3' ? 'pl-4 text-muted' : 'text-[#d8deea]';
+        return `<a href="#${id}" class="block border-l -ml-px border-transparent hover:border-cyan/60 py-1 pl-3 transition ${indent}">${heading.textContent}</a>`;
+      })
+      .join('');
+  }
+</script>
