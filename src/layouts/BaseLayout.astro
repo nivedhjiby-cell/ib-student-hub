@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
+const pageTitle = title.includes(SITE_TITLE) ? title : `${title} · ${SITE_TITLE}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://nivedhjiby-cell.github.io').href;
 ---
 
@@ -19,7 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://nivedhjiby-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
