@@ -2,6 +2,8 @@
 title: "Surviving IB Biology & Chemistry HL: Lab Reports, Data Booklets, and Revision Systems"
 description: "How to handle two HL sciences without drowning — what the IA really wants, how to use the data booklet under exam conditions, and a revision loop that holds."
 pubDate: 2026-11-18
+updatedDate: 2026-11-30
+lastChecked: 2026-11-30
 category: "Sciences"
 tags: ["Sciences", "Study Tools"]
 readTime: "9 min"

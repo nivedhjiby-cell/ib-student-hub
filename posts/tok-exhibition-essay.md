@@ -2,6 +2,8 @@
 title: "TOK Exhibition & Essay Demystified: Real-World Objects and Knowledge Questions"
 description: "What a knowledge question really is, how to build an exhibition around three ordinary objects, and how to write the 1,600-word essay without hand-waving."
 pubDate: 2026-11-03
+updatedDate: 2026-11-30
+lastChecked: 2026-11-30
 category: "Core: EE/TOK/CAS"
 tags: ["Core: EE/TOK/CAS"]
 readTime: "8 min"

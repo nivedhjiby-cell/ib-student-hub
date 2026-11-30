@@ -2,6 +2,8 @@
 title: "HL vs. SL: How to Pick Your IB Subjects Without Burning Out"
 description: "A practical way to choose higher-level and standard-level subjects — what actually changes, what universities care about, and the traps that wreck timetables."
 pubDate: 2026-11-24
+updatedDate: 2026-11-30
+lastChecked: 2026-11-30
 category: "IB Survival"
 tags: ["IB Survival"]
 readTime: "7 min"

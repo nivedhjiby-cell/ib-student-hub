@@ -2,6 +2,8 @@
 title: "The Extended Essay (EE) Blueprint: Picking a Topic You Actually Care About & Hitting 4,000 Words"
 description: "How to choose a research question that survives contact with reality, budget 4,000 words sensibly, and write an EE that gets marked for thinking rather than description."
 pubDate: 2026-11-10
+updatedDate: 2026-11-30
+lastChecked: 2026-11-30
 category: "Core: EE/TOK/CAS"
 tags: ["Core: EE/TOK/CAS"]
 readTime: "10 min"

@@ -1,20 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { CORE_GRADES, CORE_MATRIX, MAX_POINTS, SUBJECT_GRADES } from '../utils/ibPoints.js';
 
 const subjectNames = ['Language A', 'Language B', 'Individuals & Societies', 'Sciences', 'Mathematics', 'Subject 6'];
 const exampleGrades = [5, 6, 5, 5, 6, 4];
 const exampleLevels = ['HL', 'SL', 'HL', 'HL', 'SL', 'SL'];
-const grades = Array.from({ length: 8 }, (_, i) => i);
 
-const coreGrades = ['A', 'B', 'C', 'D', 'E'];
-// EE rows → TOK columns. null = failing condition (an E in either component).
-const matrix: Record<string, Record<string, number | null>> = {
-  A: { A: 3, B: 3, C: 2, D: 2, E: null },
-  B: { A: 3, B: 2, C: 2, D: 1, E: null },
-  C: { A: 2, B: 2, C: 1, D: 0, E: null },
-  D: { A: 2, B: 1, C: 0, D: 0, E: null },
-  E: { A: null, B: null, C: null, D: null, E: null },
-};
+const coreGrades = CORE_GRADES;
+const matrix: Record<string, Record<string, number | null>> = CORE_MATRIX;
+const grades = SUBJECT_GRADES;
 
 const resourceCategories = ['Past papers', 'Citation & research', 'Spaced repetition', 'Subject help', 'Planning'];
 
@@ -174,6 +168,7 @@ const resources = [
                 {grades.map((grade) => (
                   <option value={grade} selected={grade === exampleGrades[i]}>{grade === 0 ? '—' : grade}</option>
                 ))}
+                <option value="N">N</option>
               </select>
             </div>
           ))}
@@ -224,11 +219,28 @@ const resources = [
         <p class="eyebrow mt-8">Diploma conditions</p>
         <ul id="checks" class="mt-4 space-y-2"></ul>
 
+        <details id="target-mode" class="mt-7 border-t border-white/[0.08] pt-5">
+          <summary class="cursor-pointer text-sm font-semibold text-ink">Target score mode ▾</summary>
+          <p class="mt-3 text-[0.8rem] leading-relaxed text-muted">
+            Enter a target total and see one possible route using your predicted grades. Student advice, not an IB rule — this is a planning aid, not a prediction.
+          </p>
+          <label class="mt-4 block">
+            <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">Target total (0–{MAX_POINTS})</span>
+            <input id="target-input" type="number" min="0" max={MAX_POINTS} value="36" class="field" />
+          </label>
+          <div id="target-result" class="mono mt-4 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-[0.78rem] leading-relaxed text-[#d2e9e6]" aria-live="polite"></div>
+        </details>
+
         <p class="mt-7 border-t border-white/[0.08] pt-5 text-[0.76rem] leading-relaxed text-muted">
-          Estimates only. Your school confirms CAS, and the IB also requires no N grade and no academic-misconduct penalty. Official results come from the IB.
+          Estimates only. Your school confirms CAS, and the IB also requires no academic-misconduct penalty. Official results come from the IB.
         </p>
       </div>
     </div>
+
+    <p class="mono mt-5 text-[0.7rem] text-muted">
+      Last verified against IB rules: 30 November 2026 ·
+      <a class="text-aqua hover:underline" href="https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/" target="_blank" rel="noopener noreferrer">IB passing criteria ↗</a>
+    </p>
   </section>
 
   <!-- Core matrix -->
@@ -336,15 +348,9 @@ const resources = [
 </BaseLayout>
 
 <script>
-  /* ---------- Points calculator ---------- */
-  const MATRIX: Record<string, Record<string, number | null>> = {
-    A: { A: 3, B: 3, C: 2, D: 2, E: null },
-    B: { A: 3, B: 2, C: 2, D: 1, E: null },
-    C: { A: 2, B: 2, C: 1, D: 0, E: null },
-    D: { A: 2, B: 1, C: 0, D: 0, E: null },
-    E: { A: null, B: null, C: null, D: null, E: null },
-  };
+  import { computeTarget, evaluateDiploma, MAX_POINTS } from '../utils/ibPoints.js';
 
+  /* ---------- Points calculator ---------- */
   const EXAMPLE_GRADES = [5, 6, 5, 5, 6, 4];
   const EXAMPLE_LEVELS = ['HL', 'SL', 'HL', 'HL', 'SL', 'SL'];
 
@@ -357,96 +363,102 @@ const resources = [
   const breakdownEl = document.querySelector<HTMLElement>('#breakdown')!;
   const verdictEl = document.querySelector<HTMLElement>('#verdict')!;
   const checksEl = document.querySelector<HTMLElement>('#checks')!;
+  const targetInput = document.querySelector<HTMLInputElement>('#target-input')!;
+  const targetResult = document.querySelector<HTMLElement>('#target-result')!;
 
-  function readSubjects() {
-    return rows.map((row) => ({
-      grade: Number((row.querySelector('.grade-select') as HTMLSelectElement).value) || 0,
-      level: (row.querySelector('.level-select') as HTMLSelectElement).value,
-    }));
+  function readState() {
+    return {
+      subjects: rows.map((row) => {
+        const value = (row.querySelector('.grade-select') as HTMLSelectElement).value;
+        return {
+          grade: value === 'N' ? 'N' : Number(value) || 0,
+          level: (row.querySelector('.level-select') as HTMLSelectElement).value,
+        };
+      }),
+      ee: eeSelect.value,
+      tok: tokSelect.value,
+      cas: casInput.checked,
+    };
+  }
+
+  function renderTarget(state: ReturnType<typeof readState>) {
+    const target = Number(targetInput.value);
+    const plan = computeTarget({ ...state, target });
+
+    if (!plan.valid) {
+      targetResult.textContent = ('reason' in plan ? plan.reason : null) ?? 'Enter a valid target.';
+      return;
+    }
+
+    if (plan.achievable) {
+      const changes = (plan.plan ?? [])
+        .map((s, i) => ({ grade: s.grade, before: state.subjects[i].grade, level: s.level, i }))
+        .filter((s) => s.grade !== s.before);
+      const core = plan.corePlan ?? { ee: state.ee, tok: state.tok, gain: 0 };
+      const coreChange = core.ee !== state.ee || core.tok !== state.tok;
+      const lines = [
+        `Target ${target}. One possible route:`,
+        ...changes.map((c) => `Subject ${c.i + 1} (${c.level}): ${c.before} → ${c.grade}`),
+        ...(coreChange ? [`Core: EE ${state.ee} → ${core.ee}, TOK ${state.tok} → ${core.tok} (+${core.gain})`] : []),
+        `Result: ${plan.final?.total} points.`,
+      ];
+      if (changes.length === 0 && !coreChange) lines.push('You are already at or above the target.');
+      lines.push('Planning aid only — not an IB prediction.');
+      targetResult.textContent = lines.join('\n');
+    } else {
+      targetResult.textContent =
+        `Not reachable from these predicted grades. Short by ${plan.shortfall} point(s). ` +
+        `Even with every subject at 7${plan.current.coreFailing ? '' : ' and the core maxed'}, you would fall short. ` +
+        'Talk to your coordinator about realistic options.';
+    }
   }
 
   function evaluate() {
-    const subjects = readSubjects();
-    const ee = eeSelect.value;
-    const tok = tokSelect.value;
-    const rawCore = MATRIX[ee]?.[tok];
-    const core = rawCore == null ? 0 : rawCore;
-    const subjectTotal = subjects.reduce((sum, s) => sum + s.grade, 0);
-    const total = subjectTotal + core;
+    const state = readState();
+    const r = evaluateDiploma(state);
 
-    const hl = subjects.filter((s) => s.level === 'HL').map((s) => s.grade);
-    const sl = subjects.filter((s) => s.level === 'SL').map((s) => s.grade);
-    const hlTop = hl.length === 4 ? [...hl].sort((a, b) => b - a).slice(0, 3) : hl;
-    const hlPoints = hlTop.reduce((sum, g) => sum + g, 0);
-    const slPoints = sl.reduce((sum, g) => sum + g, 0);
-    const slTarget = sl.length === 2 ? 5 : 9;
-
-    const graded = subjects.filter((s) => s.grade > 0).length;
-    const ones = subjects.filter((s) => s.grade === 1).length;
-    const twos = subjects.filter((s) => s.grade === 2).length;
-    const lowGrades = subjects.filter((s) => s.grade > 0 && s.grade <= 3).length;
-    const validSplit =
-      (hl.length === 3 && sl.length === 3) || (hl.length === 4 && sl.length === 2);
-    const coreValid = ee !== '' && tok !== '' && ee !== 'E' && tok !== 'E';
-
-    const checks = [
-      { label: 'A grade in all six subjects', ok: graded === 6, hint: `${graded}/6` },
-      { label: 'At least 24 total points', ok: total >= 24, hint: `${total}/24` },
-      { label: 'No grade 1 in any subject', ok: ones === 0, hint: `${ones}` },
-      { label: 'No more than two grade 2s', ok: twos <= 2, hint: `${twos}` },
-      { label: 'No more than three grades of 3 or below', ok: lowGrades <= 3, hint: `${lowGrades}` },
-      {
-        label: hl.length === 4 ? 'HL at least 12 points (best 3 of 4)' : 'HL at least 12 points',
-        ok: hlPoints >= 12,
-        hint: `${hlPoints}`,
-      },
-      {
-        label: sl.length === 2 ? 'SL at least 5 points (two-SL rule)' : 'SL at least 9 points',
-        ok: slPoints >= slTarget,
-        hint: `${slPoints}`,
-      },
-      { label: 'No E in the EE or TOK', ok: coreValid, hint: `${ee}/${tok}` },
-      { label: 'CAS requirements completed', ok: casInput.checked, hint: casInput.checked ? 'yes' : 'no' },
-      { label: 'Valid HL/SL split (3+3 or 4+2)', ok: validSplit, hint: `${hl.length}+${sl.length}` },
-    ];
-
-    const passed = checks.every((c) => c.ok);
-
-    totalEl.textContent = String(total);
-    totalEl.className = `font-[var(--font-display)] text-[4.5rem] font-bold leading-none tracking-tight ${passed ? 'text-lime' : 'text-ink'}`;
-    breakdownEl.textContent = `Subjects ${subjectTotal} + Core ${core} = ${total}`;
-    barEl.style.width = `${Math.min(100, (total / 45) * 100)}%`;
-    barEl.style.background = passed
+    totalEl.textContent = String(r.total);
+    totalEl.className = `font-[var(--font-display)] text-[4.5rem] font-bold leading-none tracking-tight ${r.passed ? 'text-lime' : 'text-ink'}`;
+    breakdownEl.textContent = `Subjects ${r.subjectPoints} + Core ${r.corePoints} = ${r.total}`;
+    barEl.style.width = `${Math.min(100, (r.total / MAX_POINTS) * 100)}%`;
+    barEl.style.background = r.passed
       ? 'linear-gradient(90deg, #3edcb4, #5ce1e6)'
       : '#ffc4dc';
 
-    verdictEl.textContent = passed
+    const failed = r.checks.filter((c) => !c.ok);
+    verdictEl.textContent = r.passed
       ? '✓ All diploma conditions met — based on what you entered.'
-      : '! Not yet — check the conditions below.';
+      : `! ${failed.length} condition${failed.length === 1 ? '' : 's'} not met — see the reasons below.`;
     verdictEl.className = `mt-6 rounded-xl border px-4 py-3 text-sm font-semibold ${
-      passed
+      r.passed
         ? 'border-lime/30 bg-lime/[0.07] text-lime'
         : 'border-rose/30 bg-rose/[0.07] text-rose'
     }`;
 
-    checksEl.innerHTML = checks
+    checksEl.innerHTML = r.checks
       .map((c) => {
         const color = c.ok ? 'text-lime' : 'text-rose';
         const box = c.ok ? 'border-lime/20 bg-lime/[0.04]' : 'border-rose/20 bg-rose/[0.04]';
         const text = c.ok ? 'text-[#d2e9e6]' : 'text-rose/90';
-        return `<li class="flex items-center gap-3 rounded-lg border px-3 py-2 ${box}">
-          <span class="${color} text-sm" aria-hidden="true">${c.ok ? '✓' : '!'}</span>
-          <span class="flex-1 text-[0.8rem] ${text}">${c.label}</span>
-          <span class="mono text-[0.68rem] text-muted">${c.hint}</span>
+        return `<li class="rounded-lg border px-3 py-2.5 ${box}">
+          <div class="flex items-center gap-3">
+            <span class="${color} text-sm" aria-hidden="true">${c.ok ? '✓' : '!'}</span>
+            <span class="flex-1 text-[0.8rem] ${text}">${c.label}</span>
+            <span class="mono text-[0.68rem] text-muted">${c.detail}</span>
+          </div>
+          ${c.ok ? '' : `<p class="mono mt-1.5 pl-6 text-[0.68rem] leading-snug text-rose/80">${c.reason}</p>`}
         </li>`;
       })
       .join('');
+
+    renderTarget(state);
   }
 
   document.querySelectorAll<HTMLSelectElement>('.grade-select, .level-select, #ee-grade, #tok-grade').forEach((el) =>
     el.addEventListener('change', evaluate),
   );
   casInput.addEventListener('change', evaluate);
+  targetInput.addEventListener('input', () => renderTarget(readState()));
 
   document.querySelector('#load-example')?.addEventListener('click', () => {
     rows.forEach((row, i) => {

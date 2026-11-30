@@ -2,6 +2,8 @@
 title: "CAS Without the Stress: Turning Everyday Hobbies, Sports, and Volunteering into Reflections"
 description: "CAS is not a second job. Here is how to recognise the Creativity, Activity and Service you already do, write reflections in five minutes, and handle the project without drama."
 pubDate: 2026-10-27
+updatedDate: 2026-11-30
+lastChecked: 2026-11-30
 category: "Core: EE/TOK/CAS"
 tags: ["Core: EE/TOK/CAS", "IB Survival"]
 readTime: "6 min"

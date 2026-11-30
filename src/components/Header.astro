@@ -3,16 +3,18 @@ import { withBase } from '../utils/site';
 
 const path = Astro.url.pathname;
 const links = [
-  { label: 'Guides', href: withBase('/blog'), match: '/blog' },
-  { label: 'Tools', href: withBase('/tools'), match: '/tools' },
-  { label: 'About', href: withBase('/about'), match: '/about' },
+  { label: 'Guides', href: withBase('/blog'), match: '/blog', mobile: true },
+  { label: 'Subjects', href: withBase('/subjects'), match: '/subjects', mobile: true },
+  { label: 'Tools', href: withBase('/tools'), match: '/tools', mobile: true },
+  { label: 'Search', href: withBase('/search'), match: '/search', mobile: true },
+  { label: 'About', href: withBase('/about'), match: '/about', mobile: true },
 ];
 
 const isActive = (match: string) => path.startsWith(withBase(match));
 ---
 
 <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#030d14]/80 backdrop-blur-xl">
-  <div class="wrap flex h-16 items-center justify-between gap-4">
+  <div class="wrap flex flex-wrap items-center justify-between gap-3 py-3 sm:h-16 sm:flex-nowrap sm:gap-4 sm:py-0">
     <a href={withBase('/')} class="group flex items-center gap-2.5" aria-label="IB Blueprint home">
       <span class="grid h-8 w-8 place-items-center rounded-lg border border-jade/40 bg-jade/10 text-jade transition group-hover:border-aqua/60">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -26,13 +28,14 @@ const isActive = (match: string) => path.startsWith(withBase(match));
       </span>
     </a>
 
-    <nav aria-label="Main navigation" class="flex items-center gap-1 sm:gap-2">
+    <nav aria-label="Main navigation" class="flex w-full items-center justify-between gap-0.5 sm:w-auto sm:justify-end sm:gap-2">
       {links.map((link) => (
         <a
           href={link.href}
           aria-current={isActive(link.match) ? 'page' : undefined}
           class:list={[
-            'rounded-lg px-2.5 py-1.5 text-[0.82rem] font-medium transition sm:px-3.5',
+            'rounded-lg px-1.5 py-2 text-[0.72rem] font-medium transition sm:px-3 sm:text-[0.82rem]',
+            link.mobile ? '' : 'hidden sm:inline-flex',
             isActive(link.match)
               ? 'bg-white/[0.07] text-ink'
               : 'text-muted hover:bg-white/[0.05] hover:text-ink',
@@ -41,9 +44,36 @@ const isActive = (match: string) => path.startsWith(withBase(match));
           {link.label}
         </a>
       ))}
-      <a href={withBase('/tools')} class="btn btn-primary ml-1 !hidden !px-3.5 !py-1.5 !text-[0.8rem] sm:!inline-flex">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="rounded-lg px-1.5 py-2 text-base text-muted transition hover:bg-white/[0.05] hover:text-ink"
+        aria-label="Toggle light and dark theme"
+        aria-pressed="false"
+        title="Toggle light / dark theme"
+      >◐</button>
+      <a href={withBase('/tools#calculator')} class="btn btn-primary ml-1 !hidden !px-3.5 !py-1.5 !text-[0.8rem] sm:!inline-flex">
         Points calculator
       </a>
     </nav>
   </div>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  function paint() {
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    if (toggle) {
+      toggle.textContent = light ? '☾' : '☀';
+      toggle.setAttribute('aria-pressed', String(light));
+      toggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+  }
+  toggle?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ib-theme', next); } catch { /* private mode */ }
+    paint();
+  });
+  paint();
+</script>

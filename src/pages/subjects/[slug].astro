@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
+import { withBase } from '../../utils/site';
+
+export async function getStaticPaths() {
+  const subjects = await getCollection('subjects');
+  return subjects.map((subject) => ({
+    params: { slug: subject.id },
+    props: { subject },
+  }));
+}
+
+const { subject } = Astro.props;
+const { Content } = await render(subject);
+const d = subject.data;
+---
+
+<ReferenceLayout
+  title={`${d.title} · IB Blueprint`}
+  description={d.description}
+  lastChecked={d.lastChecked}
+  updatedDate={d.updatedDate}
+  syllabusVersion={d.syllabusVersion}
+  officialLinks={d.officialLinks}
+  eyebrow={`${d.group} · ${d.levels}`}
+  iaHref={d.iaSlug ? withBase(`/subjects/${d.iaSlug}/ia`) : undefined}
+>
+  <Content />
+</ReferenceLayout>

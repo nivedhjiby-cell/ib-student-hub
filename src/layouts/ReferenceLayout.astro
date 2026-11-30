@@ -1,0 +1,83 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { formatDate, withBase } from '../utils/site';
+
+interface Props {
+  title: string;
+  description: string;
+  lastChecked: Date;
+  syllabusVersion: string;
+  officialLinks: { label: string; url: string }[];
+  updatedDate?: Date;
+  eyebrow?: string;
+  backHref?: string;
+  backLabel?: string;
+  iaHref?: string;
+}
+
+const {
+  title,
+  description,
+  lastChecked,
+  syllabusVersion,
+  officialLinks,
+  updatedDate,
+  eyebrow = 'Subject guide',
+  backHref = withBase('/subjects'),
+  backLabel = 'All subjects',
+  iaHref,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="wrap pt-14 sm:pt-20">
+    <a href={backHref} class="mono inline-flex items-center gap-2 text-xs text-muted transition hover:text-aqua">
+      <span aria-hidden="true">←</span> {backLabel}
+    </a>
+
+    <header class="mt-8 max-w-3xl">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 class="section-title mt-4 text-[2.4rem] sm:text-[3.2rem]">{title}</h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted">{description}</p>
+
+      <div class="mono mt-7 flex flex-wrap gap-x-4 gap-y-2 text-[0.74rem] text-muted">
+        <span>Syllabus covered: {syllabusVersion}</span>
+        <span class="text-white/20">/</span>
+        <span>Last updated: {formatDate(updatedDate ?? lastChecked)}</span>
+      </div>
+    </header>
+
+    <div class="article mt-10 max-w-[46rem]">
+      <div class="tldr !mt-0">
+        <p class="eyebrow !text-jade">Last checked: {formatDate(lastChecked)}. Always confirm with your teacher and the current IB subject guide.</p>
+        <p class="mt-2 text-[0.92rem] leading-relaxed text-[#e0f5ef]">
+          Syllabus versions change. This page is a student-made explanation, not an IB document and not official rules.
+        </p>
+      </div>
+      <slot />
+    </div>
+
+    <aside class="mt-14 grid gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-2">
+      <div>
+        <p class="eyebrow mb-4">Official resources</p>
+        <ul class="space-y-2.5 text-sm">
+          {officialLinks.map((link) => (
+            <li>
+              <a class="text-aqua hover:underline" href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow mb-4">Keep going</p>
+        <ul class="space-y-2.5 text-sm text-aqua">
+          {iaHref && <li><a class="hover:underline" href={iaHref}>Internal assessment guide for this subject →</a></li>}
+          <li><a class="hover:underline" href={withBase('/tools')}>Points calculator &amp; resources →</a></li>
+          <li><a class="hover:underline" href={withBase('/guides/self-taught-languages')}>Self-taught languages →</a></li>
+        </ul>
+      </div>
+    </aside>
+  </article>
+</BaseLayout>

@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Study tools"
+  description="A simple spaced-repetition planner and Pomodoro timer that run entirely in your browser. No signup, no tracking."
+>
+  <section class="wrap pt-16 sm:pt-20">
+    <p class="eyebrow">Study tools</p>
+    <h1 class="section-title mt-5 text-[2.7rem] sm:text-[3.6rem]">Two small tools. No signup.</h1>
+    <p class="mt-5 max-w-2xl text-muted">
+      A revision scheduler and a timer. Both run locally in your browser and save only to this device.
+      Student advice, not official IB rules.
+    </p>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <!-- Spaced repetition planner -->
+      <div class="card p-6 sm:p-7">
+        <p class="eyebrow">01 / Spaced repetition</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-xl font-bold text-ink">Revision scheduler</h2>
+        <p class="mt-2 text-[0.88rem] leading-relaxed text-muted">
+          Add a topic and the date you studied it. The tool suggests review dates a day, a week and a month later.
+          Adjust them to fit your own timetable.
+        </p>
+
+        <form id="sr-form" class="mt-5 flex flex-wrap gap-3">
+          <input id="sr-topic" class="field min-w-[12rem] flex-1" placeholder="Topic, e.g. Enzyme kinetics" aria-label="Topic" required />
+          <input id="sr-date" type="date" class="field !w-auto" aria-label="Date studied" required />
+          <button class="btn btn-primary !py-2 !text-[0.8rem]" type="submit">Add</button>
+        </form>
+
+        <ul id="sr-list" class="mt-6 space-y-3"></ul>
+        <p id="sr-empty" class="mt-6 text-sm text-muted">Nothing scheduled yet. Add a topic above.</p>
+      </div>
+
+      <!-- Pomodoro -->
+      <div class="card p-6 sm:p-7">
+        <p class="eyebrow">02 / Focus</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-xl font-bold text-ink">Pomodoro timer</h2>
+        <p class="mt-2 text-[0.88rem] leading-relaxed text-muted">
+          25 minutes of work, 5 minutes of break. Change the lengths if that rhythm does not suit you.
+        </p>
+
+        <div class="mt-8 text-center">
+          <p id="pomodoro-display" class="font-[var(--font-display)] text-[5rem] font-bold leading-none tracking-tight text-ink" aria-live="polite">25:00</p>
+          <p id="pomodoro-mode" class="mono mt-3 text-[0.72rem] uppercase tracking-widest text-aqua">Focus</p>
+        </div>
+
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <button id="pomodoro-start" class="btn btn-primary !py-2 !text-[0.8rem]">Start</button>
+          <button id="pomodoro-pause" class="btn btn-ghost !py-2 !text-[0.8rem]">Pause</button>
+          <button id="pomodoro-reset" class="btn btn-ghost !py-2 !text-[0.8rem]">Reset</button>
+        </div>
+
+        <div class="mt-7 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-5">
+          <label>
+            <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">Focus (min)</span>
+            <input id="focus-length" type="number" min="1" max="120" value="25" class="field" />
+          </label>
+          <label>
+            <span class="mono mb-2 block text-[0.67rem] uppercase tracking-wider text-muted">Break (min)</span>
+            <input id="break-length" type="number" min="1" max="60" value="5" class="field" />
+          </label>
+        </div>
+        <p class="mono mt-5 text-center text-[0.72rem] text-muted" id="pomodoro-count">0 sessions today</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  /* ---------- Spaced repetition planner ---------- */
+  const SR_KEY = 'ib-blueprint-sr-v1';
+  type Review = { id: string; topic: string; studied: string; reviews: string[] };
+  const srForm = document.querySelector<HTMLFormElement>('#sr-form')!;
+  const srTopic = document.querySelector<HTMLInputElement>('#sr-topic')!;
+  const srDate = document.querySelector<HTMLInputElement>('#sr-date')!;
+  const srList = document.querySelector<HTMLElement>('#sr-list')!;
+  const srEmpty = document.querySelector<HTMLElement>('#sr-empty')!;
+
+  const addDays = (date: string, days: number) => {
+    const d = new Date(`${date}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+  };
+
+  let reviews: Review[] = [];
+  try { reviews = JSON.parse(localStorage.getItem(SR_KEY) ?? '[]') as Review[]; } catch { reviews = []; }
+
+  function saveReviews() { localStorage.setItem(SR_KEY, JSON.stringify(reviews)); }
+
+  function renderReviews() {
+    srEmpty.hidden = reviews.length > 0;
+    srList.innerHTML = reviews
+      .map((r) => `
+        <li class="rounded-lg border border-white/[0.08] bg-white/[0.02] p-4">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-semibold text-ink">${r.topic}</p>
+            <button type="button" class="text-sm text-rose hover:underline" data-sr-remove="${r.id}">Remove</button>
+          </div>
+          <p class="mono mt-1 text-[0.7rem] text-muted">Studied ${r.studied}</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            ${r.reviews.map((date, i) => `<span class="mono rounded-md border border-jade/25 bg-jade/[0.06] px-2.5 py-1 text-[0.7rem] text-jade">Review ${i + 1}: ${date}</span>`).join('')}
+          </div>
+        </li>`)
+      .join('');
+
+    srList.querySelectorAll<HTMLButtonElement>('[data-sr-remove]').forEach((el) =>
+      el.addEventListener('click', () => {
+        reviews = reviews.filter((r) => r.id !== el.dataset.srRemove);
+        saveReviews();
+        renderReviews();
+      }),
+    );
+  }
+
+  srForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!srTopic.value.trim() || !srDate.value) return;
+    reviews.unshift({
+      id: `sr-${Date.now()}`,
+      topic: srTopic.value.trim(),
+      studied: srDate.value,
+      reviews: [1, 7, 30].map((days) => addDays(srDate.value, days)),
+    });
+    srTopic.value = '';
+    srDate.value = '';
+    saveReviews();
+    renderReviews();
+  });
+
+  renderReviews();
+
+  /* ---------- Pomodoro ---------- */
+  const display = document.querySelector<HTMLElement>('#pomodoro-display')!;
+  const modeLabel = document.querySelector<HTMLElement>('#pomodoro-mode')!;
+  const countLabel = document.querySelector<HTMLElement>('#pomodoro-count')!;
+  const focusInput = document.querySelector<HTMLInputElement>('#focus-length')!;
+  const breakInput = document.querySelector<HTMLInputElement>('#break-length')!;
+
+  let focusMinutes = Number(focusInput.value) || 25;
+  let breakMinutes = Number(breakInput.value) || 5;
+  let seconds = focusMinutes * 60;
+  let isFocus = true;
+  let running = false;
+  let sessions = 0;
+  let ticker: number | undefined;
+
+  function paint() {
+    const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+    const secs = (seconds % 60).toString().padStart(2, '0');
+    display.textContent = `${mins}:${secs}`;
+    modeLabel.textContent = isFocus ? 'Focus' : 'Break';
+    countLabel.textContent = `${sessions} session${sessions === 1 ? '' : 's'} today`;
+  }
+
+  function stop() {
+    running = false;
+    if (ticker !== undefined) window.clearInterval(ticker);
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    ticker = window.setInterval(() => {
+      seconds -= 1;
+      if (seconds <= 0) {
+        if (isFocus) sessions += 1;
+        isFocus = !isFocus;
+        seconds = (isFocus ? focusMinutes : breakMinutes) * 60;
+      }
+      paint();
+    }, 1000);
+  }
+
+  document.querySelector('#pomodoro-start')?.addEventListener('click', start);
+  document.querySelector('#pomodoro-pause')?.addEventListener('click', stop);
+  document.querySelector('#pomodoro-reset')?.addEventListener('click', () => {
+    stop();
+    isFocus = true;
+    seconds = focusMinutes * 60;
+    paint();
+  });
+  focusInput.addEventListener('change', () => {
+    focusMinutes = Number(focusInput.value) || 25;
+    if (isFocus && !running) seconds = focusMinutes * 60;
+    paint();
+  });
+  breakInput.addEventListener('change', () => {
+    breakMinutes = Number(breakInput.value) || 5;
+    if (!isFocus && !running) seconds = breakMinutes * 60;
+    paint();
+  });
+
+  paint();
+</script>

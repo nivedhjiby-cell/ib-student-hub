@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { post, related } = Astro.props;
-const { title, description, category, tags, pubDate, updatedDate, readTime, tldr } = post.data;
+const { title, description, category, tags, pubDate, updatedDate, lastChecked, readTime, tldr } = post.data;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -30,7 +30,12 @@ const { title, description, category, tags, pubDate, updatedDate, readTime, tldr
       <h1 class="section-title mt-6 text-[2.35rem] sm:text-[3.1rem]">{title}</h1>
       <p class="mt-5 text-lg leading-relaxed text-muted sm:text-xl">{description}</p>
 
-      <div class="mono mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.76rem] text-muted">
+      <p class="mono mt-6 text-[0.72rem] leading-relaxed text-muted">
+        Last checked: {formatDate(lastChecked ?? updatedDate ?? pubDate)}. Always confirm with your teacher and
+        the current IB subject guide. Student advice, not official IB rules.
+      </p>
+
+      <div class="mono mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.76rem] text-muted">
         <span>{formatDate(pubDate)}</span>
         <span class="text-white/20">/</span>
         <span>{readTime} read</span>

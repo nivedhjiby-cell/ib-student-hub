@@ -26,24 +26,44 @@ const year = new Date().getFullYear();
       <ul class="space-y-2.5 text-sm text-muted">
         <li><a class="hover:text-cyan" href={withBase('/')}>Home</a></li>
         <li><a class="hover:text-cyan" href={withBase('/blog')}>All guides</a></li>
+        <li><a class="hover:text-cyan" href={withBase('/subjects')}>Subjects</a></li>
         <li><a class="hover:text-cyan" href={withBase('/tools')}>Tools &amp; resources</a></li>
+        <li><a class="hover:text-cyan" href={withBase('/study-tools')}>Study tools</a></li>
+        <li><a class="hover:text-cyan" href={withBase('/planner')}>Deadline planner</a></li>
+        <li><a class="hover:text-cyan" href={withBase('/search')}>Search</a></li>
         <li><a class="hover:text-cyan" href={withBase('/about')}>About us</a></li>
       </ul>
     </div>
 
     <div>
-      <h2 class="eyebrow mb-4">Good to know</h2>
+      <h2 class="eyebrow mb-4">The project</h2>
       <ul class="space-y-2.5 text-sm text-muted">
-        <li>Posts live in <code class="mono text-[0.8rem]">posts/*.md</code></li>
-        <li>Built with Astro + Tailwind</li>
-        <li>Open source on GitHub</li>
+        <li><a class="hover:text-cyan" href={withBase('/about')}>Who made this</a></li>
+        <li>
+          <a
+            class="hover:text-cyan"
+            href="https://github.com/nivedhjiby-cell/ib-student-hub"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Open source on GitHub ↗</a>
+        </li>
+        <li>
+          <a
+            class="hover:text-cyan"
+            href="https://github.com/nivedhjiby-cell/ib-student-hub/issues/new/choose"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Suggest a topic / report a mistake ↗</a>
+        </li>
+        <li><a class="hover:text-cyan" href={withBase('/rss.xml')}>RSS feed</a></li>
+        <li>No tracking. No paywall.</li>
       </ul>
     </div>
   </div>
 
   <div class="border-t border-white/[0.06]">
     <div class="wrap flex flex-col gap-2 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} {SITE_TITLE}. Made for students, by a student.</p>
+      <p>© {year} {SITE_TITLE}. Made for students, by five students.</p>
       <p>Not affiliated with, endorsed by, or connected to the International Baccalaureate Organization.</p>
     </div>
   </div>

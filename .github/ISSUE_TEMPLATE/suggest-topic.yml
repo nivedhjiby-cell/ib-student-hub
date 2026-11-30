@@ -1,0 +1,37 @@
+name: Suggest a topic or report a mistake
+description: Ask for a guide, or tell us about something that looks wrong.
+title: "[Suggestion] "
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - New guide or subject page
+        - Correction to existing content
+        - Broken link or bug
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: Paste the URL or the title of the guide.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like changed?
+      description: If it is a correction, please include the official source you checked (for example an ib.org subject guide).
+    validations:
+      required: true
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have checked the current IB subject guide or an ib.org page.
+          required: false

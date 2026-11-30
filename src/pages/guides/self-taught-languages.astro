@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, withBase } from '../../utils/site';
+
+const lastChecked = new Date('2026-11-30');
+
+const officialLinks = [
+  {
+    label: 'Language A: literature guide (first assessment 2021)',
+    url: 'https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-literature-guide.pdf',
+  },
+  {
+    label: 'IB studies in language and literature (courses and available languages)',
+    url: 'https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/',
+  },
+  {
+    label: 'IB DP passing criteria (bilingual diploma and subject-group rules)',
+    url: 'https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/',
+  },
+  {
+    label: 'IB language acquisition: Language B and ab initio',
+    url: 'https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/',
+  },
+  {
+    label: 'IB workshop: Navigating school-supported self-taught literature',
+    url: 'https://catalogue.ibo.org/en/workshops-dp-languages/navigating-school-supported-self-taught-literature-category-3',
+  },
+];
+---
+
+<BaseLayout
+  title="School-supported self-taught Language A · IB Blueprint"
+  description="What school-supported self-taught (SSST) Language A literature actually is, how it differs from Language B and ab initio, and what to ask your coordinator."
+>
+  <article class="wrap pt-14 sm:pt-20">
+    <a href={withBase('/subjects')} class="mono inline-flex items-center gap-2 text-xs text-muted transition hover:text-aqua">
+      <span aria-hidden="true">←</span> Subjects
+    </a>
+
+    <header class="mt-8 max-w-3xl">
+      <p class="eyebrow">Language routes</p>
+      <h1 class="section-title mt-4 text-[2.4rem] sm:text-[3.2rem]">Self-taught languages, without the guesswork.</h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted">
+        If your school cannot teach your first language, there is an official route that lets you study it
+        anyway. It is a literature course, not a language class — and most of the practical details are
+        decided by your school.
+      </p>
+      <p class="mono mt-6 text-[0.74rem] text-muted">
+        Syllabus covered: Language A: literature, first assessment 2021 · Last updated: {formatDate(lastChecked)}
+      </p>
+    </header>
+
+    <div class="article mt-10 max-w-[46rem]">
+      <div class="tldr !mt-0">
+        <p class="eyebrow !text-jade">Last checked: {formatDate(lastChecked)}. Always confirm with your teacher and the current IB subject guide.</p>
+        <p class="mt-2 text-[0.92rem] leading-relaxed">
+          This is a student-made explanation, not an IB document. Anything marked
+          <strong>ask your IB coordinator</strong> is school-dependent and cannot be answered from the public IB documents.
+        </p>
+      </div>
+
+      <h2 id="what-it-is">What SSST actually is</h2>
+      <p>
+        SSST stands for <strong>school-supported self-taught</strong>. The IB Language A: literature guide says
+        SSST students may study <strong>Language A: literature at SL only</strong>. They are expected to meet the
+        same syllabus requirements as taught SL students, with one stated exception: all works studied must be
+        written by authors chosen from the IB Prescribed reading list.
+      </p>
+      <p>
+        The guide also says the school must assign a tutor in the student's first and best language and create a
+        special class containing all SSST students in the cohort, scheduled in the school timetable. Students need
+        help choosing works, selecting extracts, choosing a global issue for the internal assessment, and
+        organising the individual oral. In other words, "self-taught" does not mean "on your own" — the school
+        still has to support you.
+      </p>
+      <p>
+        It is <strong>not</strong> a Language B course and not an ab initio course. It is a literature route inside
+        studies in language and literature.
+      </p>
+
+      <h2 id="hierarchy">Where it sits among IB language courses</h2>
+      <table>
+        <thead>
+          <tr><th>Course</th><th>Group</th><th>Who it is for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Language A: literature (including SSST)</td><td>Group 1</td><td>Students working in a language they are academically competent in; literature study.</td></tr>
+          <tr><td>Language A: language and literature</td><td>Group 1</td><td>Literary and non-literary texts in a variety of media.</td></tr>
+          <tr><td>Language B</td><td>Group 2</td><td>Language acquisition for students with some previous experience of the language.</td></tr>
+          <tr><td>Language ab initio</td><td>Group 2</td><td>Beginners; offered at SL only.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        The IB's published passing criteria say a student may take two courses from studies in language and
+        literature, in different languages, <em>in place of</em> a language acquisition course. That is an official
+        rule about subject-group requirements. Whether a particular SSST subject can be used that way in your
+        timetable is <strong>ask your IB coordinator</strong>.
+      </p>
+
+      <h2 id="bilingual">Can it count toward a bilingual diploma?</h2>
+      <p>
+        The official passing criteria allow a bilingual diploma when a student scores grade 3 or higher in two
+        Group 1 languages, or grade 3 or higher in a Group 1 language and a Group 3 or 4 subject completed in a
+        different language. SSST is a Language A: literature course, so it is a Group 1 course. Whether your
+        specific combination qualifies is <strong>ask your IB coordinator</strong> — they make the final
+        subject-group and bilingual-diploma check.
+      </p>
+
+      <h2 id="eligibility">Eligibility, languages and level</h2>
+      <ul>
+        <li><strong>Level:</strong> SL only, according to the Language A: literature guide.</li>
+        <li><strong>Languages:</strong> the IB says Language A: literature is automatically available in 55 languages, and by special request in others where there is sufficient written literature. Use the <a href="https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/" target="_blank" rel="noopener noreferrer">official language and literature page</a> for the current list — do not rely on a copied list from a blog.</li>
+        <li><strong>Eligibility:</strong> schools commonly use SSST when they cannot teach a student's mother tongue. The exact eligibility rule, and whether your language can be supported, is <strong>ask your IB coordinator</strong>.</li>
+        <li><strong>Registration and deadlines:</strong> entirely school-dependent. Ask your coordinator when the request and tutor assignment must be in place.</li>
+      </ul>
+
+      <h2 id="school-support">What the school has to provide</h2>
+      <p>From the Language A: literature guide, the arrangements include:</p>
+      <ul>
+        <li>a tutor in your first and best language;</li>
+        <li>a special class for all SSST students in the cohort, on the timetable;</li>
+        <li>guidance choosing works from the Prescribed reading list;</li>
+        <li>guidance on the global issue, extracts, and the individual oral.</li>
+      </ul>
+      <p>
+        Who that tutor is, how many hours you get, and when you must apply are <strong>ask your IB coordinator</strong>.
+      </p>
+
+      <h2 id="assessment">How assessment works</h2>
+      <p>
+        SSST students follow the Language A: literature SL assessment model. That means externally assessed
+        written work and an internally assessed individual oral. The guide sets out the exact papers, timing and
+        weightings — check the current guide for your cohort rather than trusting a summary here. The SSST-specific
+        point is that your school must help you choose the global issue and the extracts you will use for the oral.
+      </p>
+      <p>
+        A note on honesty: this route expects you to work independently, but the oral and written work are still
+        assessed against the same criteria as taught students. If a tutor edits your work into their own writing,
+        that is not support — it is a problem. Keep your own drafts.
+      </p>
+
+      <h2 id="tradeoffs">Pros, cons and honest warnings</h2>
+      <table>
+        <thead><tr><th>Good</th><th>Hard</th></tr></thead>
+        <tbody>
+          <tr><td>Keeps a first language in your diploma.</td><td>No classroom teacher explaining texts each lesson.</td></tr>
+          <tr><td>Can help with a bilingual diploma if grades allow.</td><td>Finding a suitable tutor is the school's job, but it can be slow.</td></tr>
+          <tr><td>Literature skills transfer well to university humanities courses.</td><td>You must manage reading and essay planning yourself.</td></tr>
+          <tr><td>SL only, so it does not add a full HL workload.</td><td>Exam logistics and oral recordings depend on school organisation.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        The biggest practical risk is leaving the request too late. If the school needs to find a tutor and timetable
+        a class, a request in Grade 12 may simply be impossible.
+      </p>
+
+      <h2 id="checklist">Checklist: how to ask your coordinator</h2>
+      <ol>
+        <li>Decide which language you want to study and whether you can name authors and works in it.</li>
+        <li>Check the <a href="https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/" target="_blank" rel="noopener noreferrer">official list</a> to see whether that Language A literature is available.</li>
+        <li>Ask whether your school offers SSST in that language, and who the tutor would be.</li>
+        <li>Ask about the application deadline, the timetabled SSST class, and how oral recordings are handled.</li>
+        <li>Ask whether taking it as a second Group 1 language would affect your Group 2 requirement or bilingual-diploma check.</li>
+        <li>Get the answer in writing, then check the current Language A: literature guide together.</li>
+      </ol>
+
+      <h2 id="email">Sample email to your coordinator</h2>
+      <div class="callout mono !text-[0.85rem] !leading-relaxed">
+        <p>Subject: SSST Language A literature — [language]</p>
+        <p>Hi [name],</p>
+        <p>I would like to ask about studying [language] as a school-supported self-taught Language A: literature subject next year. It is a language I use at home and I would like to keep it in my diploma.</p>
+        <p>Could you tell me whether the school can support it, who the tutor would be, and the deadline for requesting it? I would also like to know how it would affect my Group 2 language choice and whether it could count toward a bilingual diploma.</p>
+        <p>Thanks,<br />[your name]</p>
+      </div>
+
+      <h2 id="official">Official links and last checked</h2>
+      <p>
+        Last checked: {formatDate(lastChecked)}. Syllabus details can change — confirm with your teacher, your
+        coordinator and the current IB subject guide before making any subject choice.
+      </p>
+      <ul>
+        {officialLinks.map((link) => (
+          <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></li>
+        ))}
+      </ul>
+
+      <hr />
+      <p>
+        Related: <a href={withBase('/subjects/english-a')}>English A guide</a>,
+        <a href={withBase('/subjects/french-b')}> French B guide</a>, and
+        <a href={withBase('/subjects/spanish-b')}> Spanish B guide</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

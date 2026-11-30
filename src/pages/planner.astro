@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const groups = [
+  {
+    name: 'Extended essay',
+    key: 'ee',
+    tasks: [
+      { id: 'ee-topic', label: 'Brainstorm topics and talk to librarian' },
+      { id: 'ee-question', label: 'Agree final research question with supervisor' },
+      { id: 'ee-outline', label: 'Finish outline with word budget per section' },
+      { id: 'ee-draft', label: 'Complete rough draft' },
+      { id: 'ee-feedback', label: 'Supervisor feedback and revisions' },
+      { id: 'ee-final', label: 'Final edit, references and submission' },
+    ],
+  },
+  {
+    name: 'Internal assessments',
+    key: 'ia',
+    tasks: [
+      { id: 'ia-topic', label: 'Choose IA topic for each subject' },
+      { id: 'ia-data', label: 'Collect data / gather sources' },
+      { id: 'ia-draft', label: 'First full draft of each IA' },
+      { id: 'ia-final', label: 'Submit final IAs' },
+    ],
+  },
+  {
+    name: 'Theory of knowledge',
+    key: 'tok',
+    tasks: [
+      { id: 'tok-objects', label: 'Pick three exhibition objects' },
+      { id: 'tok-kq', label: 'Write a knowledge question for each object' },
+      { id: 'tok-exhibition', label: 'Rehearse and deliver the exhibition' },
+      { id: 'tok-title', label: 'Choose prescribed essay title' },
+      { id: 'tok-essay', label: 'Submit TOK essay' },
+    ],
+  },
+  {
+    name: 'CAS',
+    key: 'cas',
+    tasks: [
+      { id: 'cas-experiences', label: 'Log experiences across all three strands' },
+      { id: 'cas-reflections', label: 'Write reflections as you go' },
+      { id: 'cas-project', label: 'Plan and start CAS project' },
+      { id: 'cas-complete', label: 'Confirm completion with coordinator' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Core deadlines planner"
+  description="A private, local checklist for EE, IAs, TOK and CAS deadlines. Enter your own dates; nothing is uploaded."
+>
+  <section class="wrap pt-16 sm:pt-20">
+    <p class="eyebrow">Plan it</p>
+    <h1 class="section-title mt-5 max-w-3xl text-[2.7rem] sm:text-[3.6rem]">Your core deadlines, in one place.</h1>
+    <p class="mt-5 max-w-2xl text-muted">
+      Add your own dates from your school's calendar. Everything stays in this browser's local storage — no
+      account, no upload, no tracking. Student advice, not official IB deadlines.
+    </p>
+
+    <div class="tldr mt-8 max-w-3xl">
+      <p class="mono text-[0.85rem]" id="planner-progress">Loading your checklist…</p>
+      <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/[0.07]">
+        <div id="planner-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-jade to-aqua transition-all"></div>
+      </div>
+    </div>
+
+    <div id="planner-groups" class="mt-10 grid gap-6 lg:grid-cols-2">
+      {groups.map((group) => (
+        <div class="card p-6">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-[var(--font-display)] text-lg font-bold text-ink">{group.name}</h2>
+            <span class="mono text-[0.68rem] text-muted" data-group-count={group.key}></span>
+          </div>
+          <ul class="mt-5 space-y-2">
+            {group.tasks.map((task) => (
+              <li class="flex flex-wrap items-center gap-3 rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">
+                <input type="checkbox" data-task-done={task.id} aria-label={`${task.label} complete`} />
+                <span class="min-w-0 flex-1 text-[0.85rem] text-[#d2e9e6]" data-task-label={task.id}>{task.label}</span>
+                <label class="flex items-center gap-2">
+                  <span class="sr-only">Date for {task.label}</span>
+                  <input type="date" class="field !w-auto !py-1 !text-[0.75rem]" data-task-date={task.id} />
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="card mt-6 p-6">
+      <h2 class="font-[var(--font-display)] text-lg font-bold text-ink">Add your own task</h2>
+      <form id="custom-form" class="mt-4 flex flex-wrap gap-3">
+        <input id="custom-label" class="field min-w-[14rem] flex-1" placeholder="e.g. Submit Biology IA draft" aria-label="New task name" required />
+        <input id="custom-date" type="date" class="field !w-auto" aria-label="Date for new task" />
+        <button type="submit" class="btn btn-primary !py-2 !text-[0.8rem]">Add</button>
+      </form>
+      <ul id="custom-list" class="mt-5 space-y-2"></ul>
+      <button type="button" id="clear-planner" class="btn btn-ghost mt-6 !py-2 !text-[0.78rem]">Clear everything</button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const KEY = 'ib-blueprint-planner-v1';
+  type TaskState = { done: boolean; date: string };
+  type State = Record<string, TaskState & { label?: string }>;
+
+  const doneInputs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-task-done]'));
+  const dateInputs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-task-date]'));
+  const customList = document.querySelector<HTMLElement>('#custom-list')!;
+  const progress = document.querySelector<HTMLElement>('#planner-progress')!;
+  const bar = document.querySelector<HTMLElement>('#planner-bar')!;
+
+  let state: State = {};
+  try {
+    state = JSON.parse(localStorage.getItem(KEY) ?? '{}') as State;
+  } catch {
+    state = {};
+  }
+
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+
+  function renderCustom() {
+    const customs = Object.entries(state).filter(([id]) => id.startsWith('custom-'));
+    customList.innerHTML = customs
+      .map(([id, value]) => `
+        <li class="flex flex-wrap items-center gap-3 rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">
+          <input type="checkbox" data-custom-done="${id}" ${value.done ? 'checked' : ''} aria-label="Complete ${value.label ?? 'task'}" />
+          <span class="min-w-0 flex-1 text-[0.85rem] ${value.done ? 'text-muted line-through' : 'text-[#d2e9e6]'}">${value.label ?? 'Task'}</span>
+          <input type="date" class="field !w-auto !py-1 !text-[0.75rem]" data-custom-date="${id}" value="${value.date ?? ''}" aria-label="Date for ${value.label ?? 'task'}" />
+          <button type="button" class="text-sm text-rose hover:underline" data-custom-remove="${id}" aria-label="Remove ${value.label ?? 'task'}">Remove</button>
+        </li>`)
+      .join('');
+
+    customList.querySelectorAll<HTMLInputElement>('[data-custom-done]').forEach((el) =>
+      el.addEventListener('change', () => {
+        const id = el.dataset.customDone!;
+        state[id] = { ...(state[id] ?? { date: '', done: false }), done: el.checked };
+        save();
+        renderCustom();
+        renderProgress();
+      }),
+    );
+    customList.querySelectorAll<HTMLInputElement>('[data-custom-date]').forEach((el) =>
+      el.addEventListener('change', () => {
+        const id = el.dataset.customDate!;
+        state[id] = { ...(state[id] ?? { date: '', done: false }), date: el.value };
+        save();
+      }),
+    );
+    customList.querySelectorAll<HTMLButtonElement>('[data-custom-remove]').forEach((el) =>
+      el.addEventListener('click', () => {
+        delete state[el.dataset.customRemove!];
+        save();
+        renderCustom();
+        renderProgress();
+      }),
+    );
+  }
+
+  function renderProgress() {
+    const all = Object.values(state);
+    const done = all.filter((t) => t.done).length;
+    progress.textContent = `${done} of ${all.length} tasks done`;
+    bar.style.width = `${all.length ? (done / all.length) * 100 : 0}%`;
+
+    const groups = ['ee', 'ia', 'tok', 'cas'];
+    for (const key of groups) {
+      const ids = doneInputs
+        .filter((el) => el.dataset.taskDone?.startsWith(key === 'ia' ? 'ia-' : `${key}-`))
+        .map((el) => el.dataset.taskDone!);
+      const count = ids.filter((id) => state[id]?.done).length;
+      const target = document.querySelector<HTMLElement>(`[data-group-count="${key}"]`);
+      if (target) target.textContent = `${count}/${ids.length}`;
+    }
+  }
+
+  doneInputs.forEach((el) => {
+    const id = el.dataset.taskDone!;
+    el.checked = state[id]?.done ?? false;
+    el.addEventListener('change', () => {
+      state[id] = { done: el.checked, date: state[id]?.date ?? '' };
+      save();
+      renderProgress();
+    });
+  });
+
+  dateInputs.forEach((el) => {
+    const id = el.dataset.taskDate!;
+    el.value = state[id]?.date ?? '';
+    el.addEventListener('change', () => {
+      state[id] = { done: state[id]?.done ?? false, date: el.value };
+      save();
+    });
+  });
+
+  document.querySelector<HTMLFormElement>('#custom-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const labelInput = document.querySelector<HTMLInputElement>('#custom-label')!;
+    const dateInput = document.querySelector<HTMLInputElement>('#custom-date')!;
+    const label = labelInput.value.trim();
+    if (!label) return;
+    state[`custom-${Date.now()}`] = { label, done: false, date: dateInput.value };
+    labelInput.value = '';
+    dateInput.value = '';
+    save();
+    renderCustom();
+    renderProgress();
+  });
+
+  document.querySelector('#clear-planner')?.addEventListener('click', () => {
+    if (!confirm('Clear all planner tasks and dates on this device?')) return;
+    state = {};
+    save();
+    doneInputs.forEach((el) => { el.checked = false; });
+    dateInputs.forEach((el) => { el.value = ''; });
+    renderCustom();
+    renderProgress();
+  });
+
+  renderCustom();
+  renderProgress();
+</script>
