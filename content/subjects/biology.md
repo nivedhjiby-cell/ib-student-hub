@@ -1,6 +1,6 @@
 ---
 title: "Biology"
-description: "A plain language guide to IB Biology: what it covers, how SL and HL differ, and how the internal assessment fits in."
+description: "A guide to IB Biology: What it covers, how SL and HL differ, and what the internal assessment actually is."
 slug: "biology"
 group: "Sciences"
 levels: "SL & HL"
@@ -18,10 +18,10 @@ order: 1
 
 ## What the course covers
 
-IB Biology is organised around four themes: unity and diversity, form and function, interaction and interdependence, and continuity and change. They are not four blocks you finish one by one. Think of them as four ways of looking at the same living world.
+IB Biology is organised around four themes: unity and diversity, form and function, interaction and interdependence, and continuity and change. They are not completed one by one but rather, individual parts are worked through depending on the topic of study. You can think of it as 4 different ways of looking at the same living world.
 
-- **Unity and diversity** looks at what living things share and how they differ. You look at cells, at how organisms are grouped, and at the evidence used to decide relationships between them.
-- **Form and function** asks how the shape and structure of an organism help it do its job. Much of this is about connecting a structure in a diagram to the role it plays.
+- **Unity and diversity** Looks at what living things have in comming and how they differ. You look at cells, at how organisms are grouped, and at the evidence that decides the relationships between them.
+- **Form and function** Asks the question "How the shape and structure of an organism help it do its job". Much of this theme is about connecting a structure in a diagram to the role it plays.
 - **Interaction and interdependence** is about organisms in context: how they get what they need, how populations change, and how species depend on each other and on their surroundings.
 - **Continuity and change** covers how life carries on across generations. Inheritance, variation and evolution sit here.
 
